@@ -1,4 +1,4 @@
-# Mahavir Khakhra Gruh Udhyog — SEO, AEO, GEO & Search Console Setup Guide
+# Mahavir Khakhra Gruh Udyog — SEO, AEO, GEO & Search Console Setup Guide
 
 `index.html` and `googlee483a0c4afc5aba0.html` were **NOT modified**. Jamnagar location metadata is already present inside `index.html`.
 
@@ -36,7 +36,7 @@
    - Sign in to Bing Webmaster Tools and use **Import from Google Search Console** so you don't need an extra verification file.
    - Verify `sitemap.xml` is listed and indexed.
 5. **Google Business Profile (Biggest Local Jamnagar SEO & GEO Lever):**
-   - Create/verify a Google Business Profile for **Mahavir Khakhra Gruh Udhyog** with the exact same name, address (`1st Floor, Bhuva Ni Deli, Near Ratan Bai Masjid, Behind the Kamal Jeweller Showroom, Jamnagar, Gujarat 361001`), phone numbers, hours, and website URL (`https://mahavirkhakhra.vercel.app/`).
+   - Create/verify a Google Business Profile for **Mahavir Khakhra Gruh Udyog** with the exact same name, address (`1st Floor, Bhuva Ni Deli, Near Ratan Bai Masjid, Behind the Kamal Jeweller Showroom, Jamnagar, Gujarat 361001`), phone numbers, hours, and website URL (`https://mahavirkhakhra.vercel.app/`).
    - Keeping Name, Address, and Phone (NAP) identical across the website and Google Business Profile is essential for local map pack and AI local recommendations.
 
 ## Audit Findings Inside Untouched `index.html` (For Future Optional Fixes)

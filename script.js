@@ -1,4 +1,4 @@
-/* Mahavir Khakhra Gruh Udhyog — Shared Vanilla JS */
+/* Mahavir Khakhra Gruh Udyog — Shared Vanilla JS */
 (function () {
   // 1. Mobile Navigation Drawer Toggle
   var toggle = document.getElementById('mobile-toggle');

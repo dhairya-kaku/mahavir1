@@ -1,4 +1,4 @@
-# robots.txt for Mahavir Khakhra Gruh Udhyog
+# robots.txt for Mahavir Khakhra Gruh Udyog
 # Explicitly allow Googlebot (pages), Googlebot-Image (favicon & logo), Bingbot, and all crawlers
 
 User-agent: Googlebot

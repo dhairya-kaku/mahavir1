@@ -5,7 +5,7 @@
       "@type": "WebSite",
       "@id": "https://mahavirkhakhra.vercel.app/#website",
       "url": "https://mahavirkhakhra.vercel.app/",
-      "name": "Mahavir Khakhra Gruh Udhyog",
+      "name": "Mahavir Khakhra Gruh Udyog",
       "inLanguage": "en-IN",
       "publisher": {
         "@id": "https://mahavirkhakhra.vercel.app/#business"
@@ -17,11 +17,11 @@
         "FoodEstablishment"
       ],
       "@id": "https://mahavirkhakhra.vercel.app/#business",
-      "name": "Mahavir Khakhra Gruh Udhyog",
+      "name": "Mahavir Khakhra Gruh Udyog",
       "alternateName": [
         "Mahavir Khakhra",
-        "Mahavir Khakhra Gruh Udhyog Jamnagar",
-        "Mahavir Gruh Udhyog",
+        "Mahavir Khakhra Gruh Udyog Jamnagar",
+        "Mahavir Gruh Udyog",
         "Jitendra Fulchandbhai Sanghvi Khakhra",
         "Mahavir Homemade Khakhra"
       ],
@@ -34,7 +34,7 @@
       },
       "image": "https://mahavirkhakhra.vercel.app/logo.png",
       "telephone": "+91-94281-25019",
-      "description": "Traditional homemade Gujarati khakhra gruh udhyog in Jamnagar, Gujarat. Made with 100% wheat, 0% maida, and no preservatives in Biscuit, Masala, Methi, Adu Marcha, Zeera, and Garlic flavors.",
+      "description": "Traditional homemade Gujarati khakhra gruh udyog in Jamnagar, Gujarat. Made with 100% wheat, 0% maida, and no preservatives in Biscuit, Masala, Methi, Adu Marcha, Zeera, and Garlic flavors.",
       "servesCuisine": [
         "Gujarati",
         "Indian Snacks",
@@ -119,7 +119,7 @@
     {
       "@type": "Menu",
       "@id": "https://mahavirkhakhra.vercel.app/#menu-schema",
-      "name": "Mahavir Khakhra Gruh Udhyog Menu Card",
+      "name": "Mahavir Khakhra Gruh Udyog Menu Card",
       "url": "https://mahavirkhakhra.vercel.app/#menu",
       "inLanguage": "en-IN",
       "hasMenuSection": [
@@ -378,15 +378,15 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is Mahavir Khakhra Gruh Udhyog?",
+          "name": "What is Mahavir Khakhra Gruh Udyog?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mahavir Khakhra Gruh Udhyog is a traditional, family-run Gujarati khakhra maker in Jamnagar, Gujarat, offering Biscuit, Masala, Methi, Adu Marcha, Zeera, and Garlic khakhras made with 100% wheat and 0% maida."
+            "text": "Mahavir Khakhra Gruh Udyog is a traditional, family-run Gujarati khakhra maker in Jamnagar, Gujarat, offering Biscuit, Masala, Methi, Adu Marcha, Zeera, and Garlic khakhras made with 100% wheat and 0% maida."
           }
         },
         {
           "@type": "Question",
-          "name": "Where is Mahavir Khakhra Gruh Udhyog located?",
+          "name": "Where is Mahavir Khakhra Gruh Udyog located?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "1st Floor, Bhuva Ni Deli, Near Ratan Bai Masjid, Behind the Kamal Jeweller Showroom, Jamnagar, Gujarat 361001, India."
@@ -410,15 +410,15 @@
         },
         {
           "@type": "Question",
-          "name": "Who founded Mahavir Khakhra Gruh Udhyog?",
+          "name": "Who founded Mahavir Khakhra Gruh Udyog?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mahavir Khakhra Gruh Udhyog honors the vision, discipline, and artisanal legacy of Late Jitendra Fulchandbhai Sanghvi."
+            "text": "Mahavir Khakhra Gruh Udyog honors the vision, discipline, and artisanal legacy of Late Jitendra Fulchandbhai Sanghvi."
           }
         },
         {
           "@type": "Question",
-          "name": "How can I contact Mahavir Khakhra Gruh Udhyog?",
+          "name": "How can I contact Mahavir Khakhra Gruh Udyog?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Call Abhay Sanghvi at 94281 25019 or Hiren Sanghvi at 94281 27368 for fresh batch inquiries and family pack orders."

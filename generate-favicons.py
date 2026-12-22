@@ -1,5 +1,5 @@
 """
-Optional Favicon Validator & Multi-Size Generator for Mahavir Khakhra Gruh Udhyog.
+Optional Favicon Validator & Multi-Size Generator for Mahavir Khakhra Gruh Udyog.
 
 Usage (in your site root folder next to logo.png):
     pip install pillow
