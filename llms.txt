@@ -5,17 +5,17 @@
 ## Pages
 - [Home](https://mahavirkhakhra.vercel.app/): Overview, flavor highlights, direct family contacts, and FAQs.
 - [About & Legacy](https://mahavirkhakhra.vercel.app/about): Founder tribute to Late Jitendra Fulchandbhai Sanghvi and brand pillars.
-- [Khakhra Menu Card](https://mahavirkhakhra.vercel.app/menu): Complete flavor menu with 250g, 500g, and 1kg INR prices.
+- [Khakhra Menu Card](https://mahavirkhakhra.vercel.app/menu): Complete flavor menu with 500g and 1kg INR prices.
 - [Process & Quality](https://mahavirkhakhra.vercel.app/process): Six-step homemade preparation and slow-roasting workflow.
 - [Contact & Visit](https://mahavirkhakhra.vercel.app/contact): Jamnagar address, opening hours, phones, and email inquiry form.
 
 ## Flavors & Pack Prices (INR)
-- Biscuit Khakhra: 250g ₹65 | 500g ₹130 | 1kg ₹260
-- Masala Khakhra: 250g ₹65 | 500g ₹130 | 1kg ₹260
-- Methi Khakhra: 250g ₹65 | 500g ₹130 | 1kg ₹260
-- Adu Marcha Khakhra (ginger & chilli): 250g ₹80 | 500g ₹150 | 1kg ₹300
-- Zeera Khakhra (jeera / cumin): 250g ₹80 | 500g ₹150 | 1kg ₹300
-- Garlic Khakhra (lasan): 250g ₹80 | 500g ₹150 | 1kg ₹300
+- Biscuit Khakhra: 500g ₹130 | 1kg ₹260
+- Masala Khakhra: 500g ₹130 | 1kg ₹260
+- Methi Khakhra: 500g ₹130 | 1kg ₹260
+- Adu Marcha Khakhra (ginger & chilli): 500g ₹150 | 1kg ₹300
+- Zeera Khakhra (jeera / cumin): 500g ₹150 | 1kg ₹300
+- Garlic Khakhra (lasan): 500g ₹150 | 1kg ₹300
 
 ## Contact & Location
 - Address: 1st Floor, Bhuva Ni Deli, Near Ratan Bai Masjid, Behind the Kamal Jeweller Showroom, Jamnagar, Gujarat 361001, India

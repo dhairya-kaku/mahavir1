@@ -126,24 +126,13 @@
         {
           "@type": "MenuSection",
           "name": "Khakhra Flavors",
-          "description": "Hand-roasted, 100% wheat, 0% maida khakhras available in 250g, 500g, and 1kg packs.",
+          "description": "Hand-roasted, 100% wheat, 0% maida khakhras available in 500g and 1kg packs.",
           "hasMenuItem": [
             {
               "@type": "MenuItem",
               "name": "Biscuit Khakhra",
               "description": "Crisp, light biscuit-flavored khakhra.",
               "offers": [
-                {
-                  "@type": "Offer",
-                  "name": "250g Pack",
-                  "price": 65,
-                  "priceCurrency": "INR",
-                  "eligibleQuantity": {
-                    "@type": "QuantitativeValue",
-                    "value": 250,
-                    "unitCode": "GRM"
-                  }
-                },
                 {
                   "@type": "Offer",
                   "name": "500g Pack",
@@ -175,17 +164,6 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "250g Pack",
-                  "price": 65,
-                  "priceCurrency": "INR",
-                  "eligibleQuantity": {
-                    "@type": "QuantitativeValue",
-                    "value": 250,
-                    "unitCode": "GRM"
-                  }
-                },
-                {
-                  "@type": "Offer",
                   "name": "500g Pack",
                   "price": 130,
                   "priceCurrency": "INR",
@@ -213,17 +191,6 @@
               "name": "Methi Khakhra",
               "description": "Classic fenugreek-flavored khakhra.",
               "offers": [
-                {
-                  "@type": "Offer",
-                  "name": "250g Pack",
-                  "price": 65,
-                  "priceCurrency": "INR",
-                  "eligibleQuantity": {
-                    "@type": "QuantitativeValue",
-                    "value": 250,
-                    "unitCode": "GRM"
-                  }
-                },
                 {
                   "@type": "Offer",
                   "name": "500g Pack",
@@ -255,17 +222,6 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "250g Pack",
-                  "price": 80,
-                  "priceCurrency": "INR",
-                  "eligibleQuantity": {
-                    "@type": "QuantitativeValue",
-                    "value": 250,
-                    "unitCode": "GRM"
-                  }
-                },
-                {
-                  "@type": "Offer",
                   "name": "500g Pack",
                   "price": 150,
                   "priceCurrency": "INR",
@@ -295,17 +251,6 @@
               "offers": [
                 {
                   "@type": "Offer",
-                  "name": "250g Pack",
-                  "price": 80,
-                  "priceCurrency": "INR",
-                  "eligibleQuantity": {
-                    "@type": "QuantitativeValue",
-                    "value": 250,
-                    "unitCode": "GRM"
-                  }
-                },
-                {
-                  "@type": "Offer",
                   "name": "500g Pack",
                   "price": 150,
                   "priceCurrency": "INR",
@@ -333,17 +278,6 @@
               "name": "Garlic Khakhra",
               "description": "Garlic-flavored khakhra.",
               "offers": [
-                {
-                  "@type": "Offer",
-                  "name": "250g Pack",
-                  "price": 80,
-                  "priceCurrency": "INR",
-                  "eligibleQuantity": {
-                    "@type": "QuantitativeValue",
-                    "value": 250,
-                    "unitCode": "GRM"
-                  }
-                },
                 {
                   "@type": "Offer",
                   "name": "500g Pack",
@@ -397,7 +331,7 @@
           "name": "What are the khakhra prices and pack sizes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Biscuit, Masala, and Methi Khakhra are ₹65 (250g), ₹130 (500g), and ₹260 (1kg). Adu Marcha, Zeera, and Garlic Khakhra are ₹80 (250g), ₹150 (500g), and ₹300 (1kg)."
+            "text": "Biscuit, Masala, and Methi Khakhra are ₹130 (500g) and ₹260 (1kg). Adu Marcha, Zeera, and Garlic Khakhra are ₹150 (500g) and ₹300 (1kg)."
           }
         },
         {

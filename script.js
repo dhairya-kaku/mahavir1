@@ -59,8 +59,8 @@
     var subtitle = document.getElementById('menu-range-subtitle');
     var copy = {
       All: ['Khakhra Flavors', 'All 6 hand-roasted flavors — compare pack weights and prices at a glance.'],
-      '65': ['₹65 – ₹260 Range', 'Showing flavors priced ₹65 (250g) • ₹130 (500g) • ₹260 (1kg).'],
-      '80': ['₹80 – ₹300 Range', 'Showing flavors priced ₹80 (250g) • ₹150 (500g) • ₹300 (1kg).']
+      '130': ['₹130 – ₹260 Range', 'Showing flavors priced ₹130 (500g) • ₹260 (1kg).'],
+      '150': ['₹150 – ₹300 Range', 'Showing flavors priced ₹150 (500g) • ₹300 (1kg).']
     };
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -90,7 +90,7 @@
     var flavor = params.get('flavor');
     var varietyInput = document.getElementById('variety');
     if (flavor && varietyInput) {
-      varietyInput.value = flavor + ' (250g / 500g / 1kg)';
+      varietyInput.value = flavor + ' (500g / 1kg)';
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
