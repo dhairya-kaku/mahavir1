@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://mahavirkhakhra.vercel.app/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://mahavirkhakhra.vercel.app/logo.png</image:loc>
+      <image:title>Mahavir Khakhra Gruh Udhyog Logo</image:title>
+      <image:caption>Official logo of Mahavir Khakhra Gruh Udhyog in Jamnagar, Gujarat</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mahavirkhakhra.vercel.app/about</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://mahavirkhakhra.vercel.app/menu</loc>
+    <lastmod>2026-12-22</lastmod>
+    <!-- Uncomment each image entry below ONLY after uploading the photo into /images/ -->
+    <!--
+    <image:image>
+      <image:loc>https://mahavirkhakhra.vercel.app/images/biscuit-khakhra.jpg</image:loc>
+      <image:title>Biscuit Khakhra</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mahavirkhakhra.vercel.app/images/masala-khakhra.jpg</image:loc>
+      <image:title>Masala Khakhra</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mahavirkhakhra.vercel.app/images/methi-khakhra.jpg</image:loc>
+      <image:title>Methi Khakhra</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mahavirkhakhra.vercel.app/images/adu-marcha-khakhra.jpg</image:loc>
+      <image:title>Adu Marcha Khakhra</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mahavirkhakhra.vercel.app/images/zeera-khakhra.jpg</image:loc>
+      <image:title>Zeera Khakhra</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mahavirkhakhra.vercel.app/images/garlic-khakhra.jpg</image:loc>
+      <image:title>Garlic Khakhra</image:title>
+    </image:image>
+    -->
+  </url>
+  <url>
+    <loc>https://mahavirkhakhra.vercel.app/process</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://mahavirkhakhra.vercel.app/contact</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+</urlset>

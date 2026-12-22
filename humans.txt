@@ -1,0 +1,11 @@
+/* TEAM */
+Brand: Mahavir Khakhra Gruh Udhyog
+Founder (in memory): Late Jitendra Fulchandbhai Sanghvi
+Contacts: Abhay Sanghvi, Hiren Sanghvi
+Location: Jamnagar, Gujarat, India
+Website Developer: Dhairya Sanghvi (https://dhairya-portfolio-23.vercel.app)
+
+/* SITE */
+Last update: 2026-12-22
+Language: English (India) / Gujarati context
+Standards: Pure HTML5, Vanilla CSS3, Vanilla JS, Schema.org JSON-LD
