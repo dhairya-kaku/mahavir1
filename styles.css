@@ -1746,6 +1746,21 @@ video, iframe {
   color: var(--saffron);
 }
 
+.menu-footer-instagram {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.menu-footer-instagram a {
+  color: var(--espresso);
+  text-decoration: none;
+}
+
+.menu-footer-instagram a:hover {
+  color: var(--saffron);
+}
+
 /* --- Process Page --- */
 .process-section {
   max-width: 48rem;
@@ -2615,18 +2630,18 @@ html.js-reveal .reveal.is-visible {
 .menu-card-sheet .flavor-media {
   aspect-ratio: 16 / 7;
   max-height: 12rem;
-  padding: 0.55rem 1.25rem;
+  padding: 0.55rem 0;
   background: #fff;
   border-bottom: 1px solid #e2d5c2;
 }
 
 .menu-card-sheet .flavor-img {
-  width: 82%;
+  width: 100%;
   height: 100%;
   margin-inline: auto;
   border-radius: 0;
   box-shadow: none;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .menu-card-sheet #flavor-01 .flavor-media,
