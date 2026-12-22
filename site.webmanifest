@@ -1,0 +1,24 @@
+{
+  "name": "Mahavir Khakhra Gruh Udyog",
+  "short_name": "Mahavir Khakhra",
+  "description": "Authentic homemade Gujarati khakhra in Jamnagar, Gujarat \u2014 100% wheat, 0% maida.",
+  "lang": "en-IN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F2",
+  "theme_color": "#B85D19",
+  "categories": [
+    "food",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

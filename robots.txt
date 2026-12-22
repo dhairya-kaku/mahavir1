@@ -1,0 +1,16 @@
+# robots.txt for Mahavir Khakhra Gruh Udyog
+# Explicitly allow Googlebot (pages), Googlebot-Image (favicon & logo), Bingbot, and all crawlers
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mahavirkhakhra.vercel.app/sitemap.xml
