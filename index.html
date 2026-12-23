@@ -65,17 +65,18 @@
 
     <!-- Favicons & App Icons (Square 1:1 PNG, >48x48px, stable URL for Google Search) -->
     <!-- Ensure logo.png is genuinely a PNG (not a renamed JPEG/WebP) and square 1:1 -->
+   
     <link
       rel="icon"
       type="image/png"
       sizes="192x192"
-      href="/icon-192.png"
+      href="icon-192.png"
     />
-
+  
     <link
       rel="apple-touch-icon"
       sizes="192x192"
-      href="/icon-192.png"
+      href="icon-192.png"
     />
     <!-- Open Graph / Social Sharing (WhatsApp, Facebook, LinkedIn, Telegram, Pinterest) -->
     <meta property="og:type" content="website" />
@@ -152,14 +153,6 @@
     <link rel="stylesheet" href="styles.css" />
     <!-- Structured Data (Schema.org JSON-LD @graph) -->
      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Website",
-        "@name": "Mahavir Khakhra gruh Udyog",
-        "@url": "https://mahavirkhakhra.vercel.app/"
-      }
-     </script>
-    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Website",
@@ -2117,9 +2110,9 @@ body.lr-lock {
     <!-- Automatic rotating brand highlight line -->
     <script>
       (function () {
-  var SCROLL_DISTANCE = 4800; // Desktop scroll length in px (higher = longer & slower)
-  var TOUCH_DISTANCE = 2200;  // Mobile swipe length in px
-  var DAMPING = 0.06;         // Lower = silkier, slower scroll inertia (0.04 to 0.1)
+  var SCROLL_DISTANCE = 2000; // Desktop scroll length in px (higher = longer & slower)
+  var TOUCH_DISTANCE = 1000;  // Mobile swipe length in px
+  var DAMPING = 0.1;          // Lower = silkier, slower scroll inertia (0.04 to 0.1)
 
   function clamp(v, min, max) {
     return v < min ? min : v > max ? max : v;
