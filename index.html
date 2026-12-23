@@ -65,13 +65,13 @@
 
     <!-- Favicons & App Icons (Square 1:1 PNG, >48x48px, stable URL for Google Search) -->
     <!-- Ensure logo.png is genuinely a PNG (not a renamed JPEG/WebP) and square 1:1 -->
-      <link
+    <link
       rel="icon"
       type="image/png"
       sizes="192x192"
       href="/icon-192.png"
     />
-  
+
     <link
       rel="apple-touch-icon"
       sizes="192x192"
@@ -151,6 +151,14 @@
     <!-- Pure Vanilla Stylesheet (Zero Tailwind CSS) -->
     <link rel="stylesheet" href="styles.css" />
     <!-- Structured Data (Schema.org JSON-LD @graph) -->
+     <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Website",
+        "@name": "Mahavir Khakhra gruh Udyog",
+        "@url": "https://mahavirkhakhra.vercel.app/"
+      }
+     </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1194,6 +1202,148 @@
         background-color: rgba(255, 255, 255, 0.08);
       }
 
+      :root {
+  --lr-bg: #111111;       /* Full-screen intro backdrop */
+  --lr-badge-bg: #ffffff; /* Circle color behind logo.png */
+  --lr-accent: #d4a34a;   /* Expanding ring + scroll progress color */
+  --lr-text: #f3f3f3;     /* Hint and skip text color */
+}
+
+html.lr-lock,
+body.lr-lock {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+.lr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+  touch-action: none;
+}
+
+.lr-overlay.lr-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lr-mask-svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.lr-overlay-rect {
+  fill: var(--lr-bg);
+}
+
+.lr-edge-circle {
+  stroke: var(--lr-accent);
+  opacity: 0;
+}
+
+.lr-progress-circle {
+  stroke: var(--lr-accent);
+}
+
+.lr-badge {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 50%;
+  background: var(--lr-badge-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.lr-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lr-scroll-track {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: min(140px, 28vh);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lr-scroll-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--lr-accent);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.lr-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 42px;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--lr-text);
+  font: 500 0.82rem/1.4 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: lrHintFloat 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.lr-skip {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--lr-text);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font: 500 0.78rem/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lr-skip:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes lrHintFloat {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-hint {
+    animation: none;
+  }
+}
+
+
       /* --- Responsive Breakpoints for New Sections --- */
       @media screen and (max-width: 359px) {
         .hk-ticker-inner {
@@ -1387,6 +1537,36 @@
     </style>
   </head>
   <body class="editorial-bg">
+    <div class="lr-overlay" id="lrOverlay" aria-hidden="false">
+  <svg class="lr-mask-svg" id="lrMaskSvg" aria-hidden="true">
+    <defs>
+      <mask id="lrHoleMask" maskUnits="userSpaceOnUse">
+        <rect id="lrMaskBg" x="0" y="0" fill="#ffffff" />
+        <circle id="lrHoleCircle" fill="#000000" />
+      </mask>
+    </defs>
+    <rect id="lrOverlayRect" class="lr-overlay-rect" x="0" y="0" mask="url(#lrHoleMask)" />
+    <circle id="lrEdgeCircle" class="lr-edge-circle" fill="none" stroke-width="2" />
+    <circle id="lrProgressCircle" class="lr-progress-circle" fill="none" stroke-width="3" stroke-linecap="round" />
+  </svg>
+
+  <div class="lr-badge" id="lrBadge">
+    <img src="logo.png" alt="Logo" class="lr-logo" fetchpriority="high" decoding="sync">
+  </div>
+
+  <div class="lr-scroll-track" aria-hidden="true">
+    <div class="lr-scroll-fill" id="lrBarFill"></div>
+  </div>
+
+  <p class="lr-hint" id="lrHint">Scroll down to reveal ↓</p>
+  <button type="button" class="lr-skip" id="lrSkip" aria-label="Skip intro animation">Skip</button>
+</div>
+
+<noscript>
+  <style>.lr-overlay { display: none !important; }</style>
+</noscript>
+
+
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Sticky Glassmorphic Light Navigation Bar -->
@@ -1936,6 +2116,296 @@
     </script>
     <!-- Automatic rotating brand highlight line -->
     <script>
+      (function () {
+  var SCROLL_DISTANCE = 4800; // Desktop scroll length in px (higher = longer & slower)
+  var TOUCH_DISTANCE = 2200;  // Mobile swipe length in px
+  var DAMPING = 0.06;         // Lower = silkier, slower scroll inertia (0.04 to 0.1)
+
+  function clamp(v, min, max) {
+    return v < min ? min : v > max ? max : v;
+  }
+
+  function easeInOutSine(t) {
+    return -(Math.cos(Math.PI * t) - 1) / 2;
+  }
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function initCircleReveal() {
+    var overlay = document.getElementById('lrOverlay');
+    var svg = document.getElementById('lrMaskSvg');
+    var mask = document.getElementById('lrHoleMask');
+    var maskBg = document.getElementById('lrMaskBg');
+    var overlayRect = document.getElementById('lrOverlayRect');
+    var holeCircle = document.getElementById('lrHoleCircle');
+    var edgeCircle = document.getElementById('lrEdgeCircle');
+    var progressCircle = document.getElementById('lrProgressCircle');
+    var badge = document.getElementById('lrBadge');
+    var hint = document.getElementById('lrHint');
+    var skipBtn = document.getElementById('lrSkip');
+    var barFill = document.getElementById('lrBarFill');
+
+    if (!overlay || !svg || !mask || !holeCircle || !badge) return;
+
+    var logo = badge.querySelector('.lr-logo');
+
+    // Skip intro when visiting a direct section link like index.html#menu
+    if (window.location.hash) {
+      overlay.remove();
+      return;
+    }
+
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vw = 0;
+    var vh = 0;
+    var badgeRadius = 90;
+    var maxRadius = 1000;
+    var progressCircumference = 0;
+
+    var targetP = 0;
+    var currentP = 0;
+    var rafId = null;
+    var finished = false;
+    var touchY = null;
+
+    window.scrollTo(0, 0);
+    document.documentElement.classList.add('lr-lock');
+    document.body.classList.add('lr-lock');
+
+    // Clip the gentle logo zoom neatly inside the circular badge
+    badge.style.overflow = 'hidden';
+    if (logo) {
+      logo.style.willChange = 'opacity, transform';
+      logo.style.transformOrigin = 'center center';
+    }
+
+    function updateLayout() {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      var cx = vw / 2;
+      var cy = vh / 2;
+
+      badgeRadius = Math.min(95, Math.floor(Math.min(vw, vh) * 0.24));
+      maxRadius = Math.hypot(cx, cy) + 40;
+
+      svg.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
+      mask.setAttribute('x', '0');
+      mask.setAttribute('y', '0');
+      mask.setAttribute('width', vw);
+      mask.setAttribute('height', vh);
+
+      maskBg.setAttribute('width', vw);
+      maskBg.setAttribute('height', vh);
+      overlayRect.setAttribute('width', vw);
+      overlayRect.setAttribute('height', vh);
+
+      holeCircle.setAttribute('cx', cx);
+      holeCircle.setAttribute('cy', cy);
+      edgeCircle.setAttribute('cx', cx);
+      edgeCircle.setAttribute('cy', cy);
+
+      var progressR = badgeRadius + 10;
+      progressCircumference = 2 * Math.PI * progressR;
+      progressCircle.setAttribute('cx', cx);
+      progressCircle.setAttribute('cy', cy);
+      progressCircle.setAttribute('r', progressR);
+      progressCircle.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
+      progressCircle.style.strokeDasharray = progressCircumference;
+
+      // +2px overlap avoids a hairline seam around the circle before fade-out
+      badge.style.width = (badgeRadius * 2 + 2) + 'px';
+      badge.style.height = (badgeRadius * 2 + 2) + 'px';
+      badge.style.padding = Math.round(badgeRadius * 0.22) + 'px';
+    }
+
+    function render(p) {
+      if (barFill) {
+        barFill.style.transform = 'scaleY(' + p + ')';
+      }
+
+      if (hint) {
+        hint.style.opacity = 1 - clamp(p / 0.16, 0, 1);
+      }
+
+      // 1) 0%–35%: progress ring slowly fills; fades softly at 42%–58%
+      var ringFill = easeInOutSine(clamp(p / 0.35, 0, 1));
+      progressCircle.style.strokeDashoffset = progressCircumference * (1 - ringFill);
+      progressCircle.style.opacity = 1 - easeInOutSine(clamp((p - 0.42) / 0.16, 0, 1));
+
+      // 2) 35%–62%: logo stays full until 35%, then dissolves slowly with a gentle zoom
+      var logoHoldZoom = 0.04 * clamp(p / 0.35, 0, 1);
+      var logoFade = easeInOutSine(clamp((p - 0.35) / 0.27, 0, 1));
+      if (logo) {
+        logo.style.opacity = 1 - logoFade;
+        logo.style.transform = 'scale(' + (1 + logoHoldZoom + 0.22 * logoFade) + ')';
+      }
+
+      // 3) 48%–70%: badge fades slowly, unveiling the live site inside the circle
+      var badgeFade = easeInOutSine(clamp((p - 0.48) / 0.22, 0, 1));
+      badge.style.opacity = 1 - badgeFade;
+
+      // 4) 70%–98%: circle expands outward past every corner
+      var expandT = easeInOutCubic(clamp((p - 0.70) / 0.28, 0, 1));
+      var holeR = (badgeRadius - 1) + (maxRadius - (badgeRadius - 1)) * expandT;
+      holeCircle.setAttribute('r', holeR);
+      edgeCircle.setAttribute('r', holeR + 0.5);
+
+      var edgeIn = clamp((p - 0.68) / 0.07, 0, 1);
+      var edgeOut = 1 - clamp((p - 0.89) / 0.09, 0, 1);
+      edgeCircle.style.opacity = edgeIn * edgeOut * 0.9;
+    }
+
+    function tick() {
+      if (finished) return;
+
+      currentP += (targetP - currentP) * DAMPING;
+      if (Math.abs(targetP - currentP) < 0.0005) {
+        currentP = targetP;
+      }
+
+      render(currentP);
+
+      if (currentP >= 0.995 && targetP >= 0.999) {
+        finishReveal();
+        return;
+      }
+
+      if (currentP !== targetP) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function startLoop() {
+      if (rafId === null && !finished) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function absorbWheel(e) {
+      e.preventDefault();
+    }
+
+    function onWheel(e) {
+      if (finished) return;
+      e.preventDefault();
+
+      var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1);
+      if (reducedMotion && dy > 4) {
+        finishReveal();
+        return;
+      }
+
+      targetP = clamp(targetP + dy / SCROLL_DISTANCE, 0, 1);
+      startLoop();
+    }
+
+    function onTouchStart(e) {
+      if (e.touches.length === 1) {
+        touchY = e.touches[0].clientY;
+      }
+    }
+
+    function onTouchMove(e) {
+      if (finished || touchY === null || e.touches.length !== 1) return;
+      e.preventDefault();
+
+      var dy = touchY - e.touches[0].clientY;
+      touchY = e.touches[0].clientY;
+
+      if (reducedMotion && dy > 20) {
+        finishReveal();
+        return;
+      }
+
+      targetP = clamp(targetP + dy / TOUCH_DISTANCE, 0, 1);
+      startLoop();
+    }
+
+    function onTouchEnd() {
+      touchY = null;
+    }
+
+    function onKeyDown(e) {
+      if (finished) return;
+      var step = 0;
+
+      if (e.key === 'ArrowDown') step = 180;
+      else if (e.key === 'PageDown' || e.key === ' ') step = 500;
+      else if (e.key === 'ArrowUp') step = -180;
+      else if (e.key === 'PageUp') step = -500;
+      else return;
+
+      e.preventDefault();
+
+      if (reducedMotion && step > 0) {
+        finishReveal();
+        return;
+      }
+
+      targetP = clamp(targetP + step / SCROLL_DISTANCE, 0, 1);
+      startLoop();
+    }
+
+    function onResize() {
+      if (finished) return;
+      updateLayout();
+      render(currentP);
+    }
+
+    function finishReveal() {
+      if (finished) return;
+      finished = true;
+
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+      if (skipBtn) skipBtn.removeEventListener('click', finishReveal);
+
+      holeCircle.setAttribute('r', maxRadius);
+      overlay.classList.add('lr-done');
+      overlay.setAttribute('aria-hidden', 'true');
+
+      window.addEventListener('wheel', absorbWheel, { passive: false });
+
+      window.setTimeout(function () {
+        document.documentElement.classList.remove('lr-lock');
+        document.body.classList.remove('lr-lock');
+        window.removeEventListener('wheel', absorbWheel);
+        overlay.remove();
+      }, 360);
+    }
+
+    updateLayout();
+    render(0);
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    if (skipBtn) skipBtn.addEventListener('click', finishReveal);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCircleReveal);
+  } else {
+    initCircleReveal();
+  }
+})();
+
       (function () {
         var textEl = document.getElementById("hk-ticker-text");
         var dotsWrap = document.getElementById("hk-ticker-dots");
