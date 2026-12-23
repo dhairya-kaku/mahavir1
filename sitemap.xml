@@ -17,33 +17,31 @@
   <url>
     <loc>https://mahavirkhakhra.vercel.app/menu</loc>
     <lastmod>2026-12-22</lastmod>
-    <!-- Uncomment each image entry below ONLY after uploading the photo into /images/ -->
-    <!--
-    <image:image>
-      <image:loc>https://mahavirkhakhra.vercel.app/images/biscuit-khakhra.jpg</image:loc>
+        <image:image>
+      <image:loc>https://mahavirkhakhra.vercel.app/biscuit.png</image:loc>
       <image:title>Biscuit Khakhra</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://mahavirkhakhra.vercel.app/images/masala-khakhra.jpg</image:loc>
+      <image:loc>https://mahavirkhakhra.vercel.app/masala.png</image:loc>
       <image:title>Masala Khakhra</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://mahavirkhakhra.vercel.app/images/methi-khakhra.jpg</image:loc>
+      <image:loc>https://mahavirkhakhra.vercel.app/methi.png</image:loc>
       <image:title>Methi Khakhra</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://mahavirkhakhra.vercel.app/images/adu-marcha-khakhra.jpg</image:loc>
+      <image:loc>https://mahavirkhakhra.vercel.app/adu.png</image:loc>
       <image:title>Adu Marcha Khakhra</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://mahavirkhakhra.vercel.app/images/zeera-khakhra.jpg</image:loc>
+      <image:loc>https://mahavirkhakhra.vercel.app/images/jeera.png</image:loc>
       <image:title>Zeera Khakhra</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://mahavirkhakhra.vercel.app/images/garlic-khakhra.jpg</image:loc>
+      <image:loc>https://mahavirkhakhra.vercel.app/images/lashan.png</image:loc>
       <image:title>Garlic Khakhra</image:title>
     </image:image>
-    -->
+   
   </url>
   <url>
     <loc>https://mahavirkhakhra.vercel.app/process</loc>
