@@ -1,0 +1,5 @@
+Contact: https://mahavirkhakhra.vercel.app/#contact
+Contact: tel:+91-94281-25019
+Expires: 2027-12-21T23:59:59.000Z
+Preferred-Languages: en, gu, hi
+Canonical: https://mahavirkhakhra.vercel.app/.well-known/security.txt

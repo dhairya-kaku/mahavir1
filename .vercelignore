@@ -1,0 +1,3 @@
+# Exclude OS metadata files from deployment
+.DS_Store
+Thumbs.db

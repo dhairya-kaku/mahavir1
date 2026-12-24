@@ -1,0 +1,30 @@
+# Mahavir Khakhra Gruh Udyog
+
+> Traditional, family-run homemade Gujarati khakhra kitchen in Jamnagar, Gujarat, India. 100% wheat, 0% maida, no artificial colors or preservatives. Honors the legacy of Late Jitendra Fulchandbhai Sanghvi.
+
+## Pages
+- [Home](https://mahavirkhakhra.vercel.app/): Overview, flavor highlights, direct family contacts, and FAQs.
+- [About & Legacy](https://mahavirkhakhra.vercel.app/about): Founder tribute to Late Jitendra Fulchandbhai Sanghvi and brand pillars.
+- [Khakhra Menu Card](https://mahavirkhakhra.vercel.app/menu): Complete flavor menu with 500g and 1kg INR prices.
+- [Process & Quality](https://mahavirkhakhra.vercel.app/process): Six-step homemade preparation and slow-roasting workflow.
+- [Contact & Visit](https://mahavirkhakhra.vercel.app/contact): Jamnagar address, opening hours, phones, WhatsApp, and email inquiry form.
+- [Privacy Policy](https://mahavirkhakhra.vercel.app/privacy): Privacy terms for the informational showcase website and PWA/app.
+
+## Flavors & Pack Prices (INR)
+- Biscuit Khakhra: 500g ₹130 | 1kg ₹260
+- Masala Khakhra: 500g ₹130 | 1kg ₹260
+- Methi Khakhra: 500g ₹130 | 1kg ₹260
+- Adu Marcha Khakhra (ginger & chilli): 500g ₹150 | 1kg ₹300
+- Zeera Khakhra (jeera / cumin): 500g ₹150 | 1kg ₹300
+- Garlic Khakhra (lasan): 500g ₹150 | 1kg ₹300
+
+## Contact & Location
+- Address: 1st Floor, Bhuva Ni Deli, Near Ratan Bai Masjid, Behind the Kamal Jeweller Showroom, Jamnagar, Gujarat 361001, India
+- Abhay Sanghvi: +91 94281 25019
+- Hiren Sanghvi: +91 94281 27368
+- Email: dhairya23012009@gmail.com
+- Hours: Monday–Saturday, 9:00 AM–8:00 PM IST (Sunday closed / by prior appointment)
+- Ordering: Purely informational showcase — no shopping cart or online checkout; inquiries handled by phone, email, or in person.
+- Coordinates: 22.46583, 70.0772102 (Jamnagar, Gujarat 361001)
+- Google Maps: https://www.google.com/maps/place/Mahavir+khakhra+gruh+udhyog/@22.46583,70.0746353,17z/data=!3m1!4b1!4m6!3m5!1s0x39576bc554e64bdb:0x9963ba3c0ec0795d!8m2!3d22.46583!4d70.0772102!16s%2Fg%2F11k4nddf29?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D
+- Instagram: https://www.instagram.com/mahavir___khakhra/

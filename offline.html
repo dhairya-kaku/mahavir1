@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#B85D19" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Offline | Mahavir Khakhra Gruh Udyog</title>
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .offline-wrap {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+      }
+      .offline-card {
+        width: 100%;
+        max-width: 28rem;
+        background: #ffffff;
+        border: 1px solid #d4b996;
+        border-radius: 1.5rem;
+        padding: 2.25rem 2rem;
+        text-align: center;
+        box-shadow: 0 18px 40px -24px rgba(35, 31, 26, 0.25);
+      }
+      .offline-card img {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 1.25rem;
+        display: block;
+      }
+      .offline-card h1 {
+        font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+        font-size: 2rem;
+        line-height: 1.15;
+        color: #231f1a;
+        margin: 0 0 0.75rem;
+      }
+      .offline-card p {
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: #6b5f52;
+        margin: 0 0 1.25rem;
+      }
+      .offline-phones {
+        background: #faf7f2;
+        border: 1px solid #e9dfce;
+        border-radius: 1rem;
+        padding: 0.9rem 1rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        color: #231f1a;
+      }
+      .offline-phones a {
+        color: #b85d19;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .offline-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+    </style>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script>(function(){try{var p=new URLSearchParams(location.search).get('lang');var l=(p==='gu'||p==='en')?p:localStorage.getItem('mk_lang');if(l==='gu'){document.documentElement.lang='gu';document.documentElement.setAttribute('data-lang','gu');}}catch(e){}})();</script>
+  </head>
+  <body class="editorial-bg">
+    <main class="offline-wrap">
+      <div class="offline-card">
+        <div class="offline-lang-wrap">
+          <div class="lang-toggle" role="group" aria-label="Choose language" data-i18n-aria="aria.langSwitch">
+            <button type="button" class="lang-toggle-btn is-active" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+            <button type="button" class="lang-toggle-btn" data-set-lang="gu" aria-pressed="false" lang="gu">ગુ</button>
+          </div>
+        </div>
+        <img src="/icon-192.png" alt="Mahavir Khakhra Gruh Udyog Logo" width="76" height="76" />
+        <p style="font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:#b85d19;font-weight:600;margin-bottom:0.4rem;">
+          <span data-i18n-html="off.eyebrow">&#10022; No Internet Connection</span>
+        </p>
+        <h1 data-i18n="off.title">You&rsquo;re Offline Right Now</h1>
+        <p data-i18n="off.desc">
+          We couldn&rsquo;t load a fresh page. You can still reach our family kitchen
+          in Jamnagar directly or open your cached Menu Card.
+        </p>
+        <div class="offline-phones">
+          <div><strong data-i18n="footer.abhayLabel">Abhay Sanghvi:</strong> <a href="tel:+919428125019">+91 94281 25019</a></div>
+          <div style="margin-top:0.35rem;"><strong data-i18n="footer.hirenLabel">Hiren Sanghvi:</strong> <a href="tel:+919428127368">+91 94281 27368</a></div>
+        </div>
+        <div class="offline-actions">
+          <button type="button" class="btn-primary" onclick="location.reload()" data-i18n="off.retryBtn">Try Again</button>
+          <a href="/menu" class="btn-outline" data-i18n="off.cachedMenuBtn">Cached Menu</a>
+        </div>
+      </div>
+    </main>
+      <script src="/i18n.js" defer></script>
+  </body>
+</html>
