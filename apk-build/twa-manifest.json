@@ -1,0 +1,53 @@
+{
+  "packageId": "com.mahavirkhakhra.twa",
+  "host": "mahavirkhakhra.vercel.app",
+  "name": "Mahavir Khakhra Gruh Udyog",
+  "launcherName": "Mahavir Khakhra",
+  "display": "standalone",
+  "themeColor": "#B85D19",
+  "themeColorDark": "#231F1A",
+  "navigationColor": "#FAF7F2",
+  "navigationColorDark": "#231F1A",
+  "navigationDividerColor": "#E9DFCE",
+  "navigationDividerColorDark": "#3D352C",
+  "backgroundColor": "#FAF7F2",
+  "enableNotifications": false,
+  "startUrl": "/?source=pwa",
+  "iconUrl": "https://mahavirkhakhra.vercel.app/icon-512.png",
+  "maskableIconUrl": "https://mahavirkhakhra.vercel.app/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "mahavir"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Khakhra Menu Card",
+      "shortName": "Menu",
+      "url": "/menu",
+      "chosenIconUrl": "https://mahavirkhakhra.vercel.app/icon-192.png"
+    },
+    {
+      "name": "Contact & Visit",
+      "shortName": "Contact",
+      "url": "/contact",
+      "chosenIconUrl": "https://mahavirkhakhra.vercel.app/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://mahavirkhakhra.vercel.app/site.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "minSdkVersion": 21,
+  "orientation": "portrait-primary",
+  "fingerprints": [],
+  "additionalTrustedOrigins": []
+}

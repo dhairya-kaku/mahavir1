@@ -346,86 +346,6 @@ iframe {
   color: var(--white);
 }
 
-/* Pure CSS Hamburger Button */
-.hamburger-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 2.5rem;
-  height: 2.5rem;
-  flex-shrink: 0;
-  border-radius: 9999px;
-  border: 1px solid rgba(212, 185, 150, 0.7);
-  background-color: rgba(255, 255, 255, 0.8);
-}
-
-.hamburger-line {
-  display: block;
-  width: 24px;
-  height: 1.5px;
-  background-color: var(--espresso);
-  transition:
-    transform 0.3s ease,
-    opacity 0.3s ease;
-}
-
-.hamburger-btn.open .line-1 {
-  transform: translateY(6.5px) rotate(45deg);
-}
-
-.hamburger-btn.open .line-2 {
-  opacity: 0;
-}
-
-.hamburger-btn.open .line-3 {
-  transform: translateY(-6.5px) rotate(-45deg);
-}
-
-/* Mobile Drawer */
-.mobile-drawer {
-  display: none;
-  border-top: 1px solid rgba(212, 185, 150, 0.4);
-  background-color: rgba(250, 247, 242, 0.98);
-  padding: 1.5rem 1.5rem max(1.5rem, env(safe-area-inset-bottom, 0px));
-  max-height: calc(100vh - 68px);
-  max-height: calc(100dvh - 68px);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.mobile-drawer.is-open {
-  display: block;
-}
-
-.mobile-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--espresso);
-}
-
-.mobile-nav-link {
-  border-bottom: 1px solid rgba(212, 185, 150, 0.3);
-  padding-bottom: 0.75rem;
-  transition: color 0.2s ease;
-}
-
-.mobile-nav-link:last-child {
-  border-bottom: 0;
-  padding-bottom: 0.25rem;
-}
-
-.mobile-nav-link:hover,
-.mobile-nav-link.active {
-  color: var(--saffron);
-}
-
 /* --- Breadcrumbs --- */
 .breadcrumb-nav {
   max-width: 80rem;
@@ -2555,12 +2475,6 @@ html.js-reveal .reveal.is-visible {
   .header-cta-wrap {
     display: block;
   }
-  .hamburger-btn {
-    display: none;
-  }
-  .mobile-drawer {
-    display: none !important;
-  }
   .hero-section-inner {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 2rem;
@@ -3170,21 +3084,11 @@ html.js-reveal .reveal.is-visible {
   .flavor-media {
     aspect-ratio: 16 / 9;
   }
-  .mobile-drawer {
-    max-height: calc(100dvh - 58px);
-  }
 }
 
 /* 12. Touch devices (>= 44px tap targets) */
 @media (hover: none) and (pointer: coarse) {
-  .mobile-nav-link {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-  }
-  .filter-btn,
-  #mobile-toggle,
-  .btn-print,
+  .filter-btn,  .btn-print,
   .btn-submit,
   .flavor-inquire-btn,
   .cta-group a,
@@ -3266,9 +3170,7 @@ html.js-reveal .reveal.is-visible {
   .hero-logo-img,
   .flavor-card,
   .flavor-img,
-  .flavor-plate,
-  .hamburger-line,
-  .nav-link::after {
+  .flavor-plate,  .nav-link::after {
     transition: none !important;
   }
 }
@@ -3743,9 +3645,7 @@ html[lang="gu"] .brand-wordmark {
 html[lang="gu"] .brand-subtitle,
 html[lang="gu"] .footer-subtitle,
 html[lang="gu"] .desktop-nav,
-html[lang="gu"] .nav-link,
-html[lang="gu"] .mobile-nav-link,
-html[lang="gu"] .btn-primary,
+html[lang="gu"] .nav-link,html[lang="gu"] .btn-primary,
 html[lang="gu"] .btn-outline,
 html[lang="gu"] .btn-header-menu,
 html[lang="gu"] .btn-print,
@@ -3874,10 +3774,6 @@ html[lang="gu"] .nav-link {
     font-size: 10.5px;
     padding: 0.28rem 0.42rem;
   }
-  .hamburger-btn {
-    width: 2.15rem;
-    height: 2.15rem;
-  }
   html[lang="gu"] .brand-wordmark {
     font-size: 0.9rem;
   }
@@ -3919,10 +3815,6 @@ html[lang="gu"] .nav-link {
   .lang-toggle-btn[data-set-lang="gu"] {
     font-size: 11px;
     padding: 0.31rem 0.48rem;
-  }
-  .hamburger-btn {
-    width: 2.3rem;
-    height: 2.3rem;
   }
   html[lang="gu"] .brand-wordmark {
     font-size: 1.02rem;
@@ -4096,4 +3988,663 @@ html[lang="gu"] .nav-link {
   .offline-lang-wrap {
     display: none !important;
   }
+}
+
+/* === Mobile & Tablet Bottom Icon Navigation Bar (Hidden on PC >= 1024px) === */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Phones & Tablets ONLY (matches existing 1024px desktop breakpoint) */
+@media screen and (max-width: 1023.98px) {
+  body:not([data-page="offline"]) {
+    padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-bottom-nav {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background-color: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(212, 185, 150, 0.68);
+    box-shadow: 0 -8px 24px -18px rgba(35, 31, 26, 0.25);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-bottom-nav-inner {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    height: 60px;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding-inline: 0.35rem;
+  }
+
+  .bnav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-width: 44px;
+    color: rgba(35, 31, 26, 0.78);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: color 0.18s ease, transform 0.16s ease;
+  }
+
+  .bnav-item:active {
+    transform: scale(0.92);
+  }
+
+  .bnav-item:focus-visible {
+    outline: 2px solid var(--saffron);
+    outline-offset: -4px;
+    border-radius: 12px;
+  }
+
+  .bnav-svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
+  .bnav-icon-filled {
+    display: none;
+  }
+
+  .bnav-item.active {
+    color: var(--saffron);
+  }
+
+  .bnav-item.active .bnav-icon-outline {
+    display: none;
+  }
+
+  .bnav-item.active .bnav-icon-filled {
+    display: block;
+  }
+
+  .bnav-dot {
+    width: 4px;
+    height: 4px;
+    margin-top: 4px;
+    border-radius: 9999px;
+    background-color: transparent;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    transform: scale(0.5);
+  }
+
+  .bnav-item.active .bnav-dot {
+    background-color: var(--saffron);
+    transform: scale(1);
+  }
+
+  /* Circular Mahavir Khakhra logo avatar (About icon on the far right) */
+  .bnav-avatar-ring {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(212, 185, 150, 0.9);
+    background-color: var(--white);
+    box-shadow: 0 1px 4px rgba(35, 31, 26, 0.12);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .bnav-item-avatar.active .bnav-avatar-ring {
+    border-color: var(--saffron);
+    box-shadow:
+      0 0 0 1.5px var(--parchment),
+      0 0 0 3px var(--saffron);
+  }
+
+  .bnav-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bnav-avatar-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--sand);
+    color: var(--saffron);
+    font-family: var(--font-serif);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+
+/* Extra-small phones (<= 359px, e.g., 320px width) */
+@media screen and (max-width: 359px) {
+  body:not([data-page="offline"]) {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-bottom-nav-inner {
+    height: 54px;
+    padding-inline: 0.15rem;
+  }
+  .bnav-svg {
+    width: 22px;
+    height: 22px;
+  }
+  .bnav-avatar-ring {
+    width: 26px;
+    height: 26px;
+  }
+  .bnav-dot {
+    width: 3.5px;
+    height: 3.5px;
+    margin-top: 3px;
+  }
+}
+
+/* Tablets (640px - 1023px): slightly roomier icon spacing & bar height */
+@media screen and (min-width: 640px) and (max-width: 1023.98px) {
+  body:not([data-page="offline"]) {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-bottom-nav-inner {
+    height: 66px;
+    max-width: 38rem;
+  }
+  .bnav-svg {
+    width: 26px;
+    height: 26px;
+  }
+  .bnav-avatar-ring {
+    width: 30px;
+    height: 30px;
+  }
+  .bnav-dot {
+    width: 4.5px;
+    height: 4.5px;
+    margin-top: 4px;
+  }
+}
+
+/* Landscape mobile/tablet with short height */
+@media screen and (orientation: landscape) and (max-height: 540px) and (max-width: 1023.98px) {
+  body:not([data-page="offline"]) {
+    padding-bottom: calc(50px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-bottom-nav-inner {
+    height: 48px;
+  }
+  .bnav-svg {
+    width: 21px;
+    height: 21px;
+  }
+  .bnav-avatar-ring {
+    width: 24px;
+    height: 24px;
+  }
+  .bnav-dot {
+    margin-top: 2px;
+  }
+}
+
+/* Subtle hover feedback on pointer tablets (e.g., tablet with mouse/trackpad) */
+@media (hover: hover) and (pointer: fine) and (max-width: 1023.98px) {
+  .bnav-item:hover:not(.active) {
+    color: var(--espresso);
+    transform: translateY(-1px);
+  }
+}
+
+/* Strictly hidden on PC / Desktop (>= 1024px) */
+@media screen and (min-width: 1024px) {
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+  body:not([data-page="offline"]) {
+    padding-bottom: 0;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bnav-item,
+  .bnav-dot,
+  .bnav-avatar-ring {
+    transition: none !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) and (max-width: 1023.98px) {
+  .mobile-bottom-nav {
+    background-color: #ffffff;
+    border-top: 2px solid var(--espresso);
+  }
+  .bnav-item {
+    color: var(--espresso);
+  }
+  .bnav-item.active {
+    color: var(--saffron);
+  }
+}
+
+/* Print: always hide bottom bar and remove extra spacing */
+@media print {
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+  body:not([data-page="offline"]) {
+    padding-bottom: 0 !important;
+  }
+}
+
+/* === Mobile & Tablet Header Install APK Button (Hidden on PC >= 1024px) === */
+.header-install-btn {
+  display: none;
+}
+
+/* Phones & Tablets ONLY (matches existing 1024px desktop breakpoint) */
+@media screen and (max-width: 1023.98px) {
+  .header-install-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.32rem;
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 0.78rem;
+    border-radius: 9999px;
+    border: 1px solid var(--saffron);
+    background-color: var(--saffron);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 2px 8px -3px rgba(184, 93, 25, 0.55);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: background-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+  }
+
+  .header-install-btn:active {
+    transform: scale(0.95);
+    background-color: var(--espresso);
+    border-color: var(--espresso);
+  }
+
+  .header-install-btn:focus-visible {
+    outline: 2px solid var(--espresso);
+    outline-offset: 2px;
+  }
+
+  .header-install-icon {
+    display: block;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .header-install-label-short {
+    display: none;
+  }
+
+  .header-install-label-full {
+    display: inline;
+  }
+
+  html[lang="gu"] .header-install-btn {
+    font-family: var(--font-gu-sans);
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+}
+
+/* Extra-small phones (<= 359px, e.g., 320px width): icon-only circle so header never crowds */
+@media screen and (max-width: 359px) {
+  .header-inner {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+    gap: 0.3rem;
+  }
+  .brand-link {
+    gap: 0.4rem;
+  }
+  .brand-logo-wrap {
+    width: 32px;
+    height: 32px;
+  }
+  .brand-wordmark {
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+  }
+  .brand-subtitle {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+  .header-actions {
+    gap: 0.28rem;
+  }
+  .header-install-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  .header-install-icon {
+    width: 14px;
+    height: 14px;
+  }
+  .header-install-label-short,
+  .header-install-label-full {
+    display: none;
+  }
+  .lang-toggle-btn {
+    min-width: 1.55rem;
+    padding: 0.28rem 0.36rem;
+    font-size: 9px;
+  }
+  .lang-toggle-btn[data-set-lang="gu"] {
+    font-size: 10px;
+    padding: 0.25rem 0.36rem;
+  }
+  html[lang="gu"] .brand-wordmark {
+    font-size: 0.86rem;
+  }
+}
+
+/* Compact phones (360px - 419px): roomier layout with bottom icon nav */
+@media screen and (min-width: 360px) and (max-width: 419px) {
+  .header-inner {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    gap: 0.45rem;
+  }
+  .brand-logo-wrap {
+    width: 38px;
+    height: 38px;
+  }
+  .brand-wordmark {
+    font-size: 0.88rem;
+    letter-spacing: 0.035em;
+  }
+  .brand-subtitle {
+    font-size: 7.8px;
+    letter-spacing: 0.11em;
+  }
+  .header-actions {
+    gap: 0.42rem;
+  }
+  .header-install-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+  .header-install-icon {
+    width: 14px;
+    height: 14px;
+  }
+  .header-install-label-short,
+  .header-install-label-full {
+    display: none;
+  }
+  .lang-toggle-btn {
+    min-width: 1.75rem;
+    padding: 0.34rem 0.46rem;
+    font-size: 10px;
+  }
+  .lang-toggle-btn[data-set-lang="gu"] {
+    font-size: 11px;
+    padding: 0.29rem 0.46rem;
+  }
+  html[lang="gu"] .brand-wordmark {
+    font-size: 1.02rem;
+  }
+}
+
+/* Mid-size phones (420px - 479px): compact pill showing download icon + "APK" */
+@media screen and (min-width: 420px) and (max-width: 479px) {
+  .header-install-btn {
+    height: 34px;
+    padding: 0 0.62rem;
+    font-size: 10.5px;
+    gap: 0.26rem;
+  }
+  .header-install-icon {
+    width: 13.5px;
+    height: 13.5px;
+  }
+  .header-install-label-short {
+    display: inline;
+  }
+  .header-install-label-full {
+    display: none;
+  }
+  .header-actions {
+    gap: 0.4rem;
+  }
+}
+
+/* Large phones (480px - 639px) & Tablets (640px - 1023px): icon + "Install" / "ઇન્સ્ટોલ" */
+@media screen and (min-width: 640px) and (max-width: 1023.98px) {
+  .header-install-btn {
+    height: 38px;
+    padding: 0 0.95rem;
+    font-size: 12px;
+    gap: 0.38rem;
+  }
+  .header-install-icon {
+    width: 16px;
+    height: 16px;
+  }
+  html[lang="gu"] .header-install-btn {
+    font-size: 12.5px;
+  }
+}
+
+/* Landscape short phones/tablets */
+@media screen and (orientation: landscape) and (max-height: 540px) and (max-width: 1023.98px) {
+  .header-install-btn {
+    height: 32px;
+    padding: 0 0.7rem;
+    font-size: 11px;
+  }
+}
+
+/* Hover state on pointer tablets */
+@media (hover: hover) and (pointer: fine) and (max-width: 1023.98px) {
+  .header-install-btn:hover {
+    background-color: var(--espresso);
+    border-color: var(--espresso);
+    transform: translateY(-1px);
+  }
+}
+
+/* Strictly hidden on PC / Desktop (>= 1024px) */
+@media screen and (min-width: 1024px) {
+  .header-install-btn,
+  #pwa-install-btn {
+    display: none !important;
+  }
+}
+
+/* Hide inside already-installed APK / PWA standalone window */
+@media (display-mode: standalone) {
+  .header-install-btn,
+  #pwa-install-btn {
+    display: none !important;
+  }
+}
+
+html.is-standalone .header-install-btn,
+html.is-standalone #pwa-install-btn {
+  display: none !important;
+}
+
+/* Reduced motion & high contrast */
+@media (prefers-reduced-motion: reduce) {
+  .header-install-btn,
+  .apk-modal-card {
+    transition: none !important;
+  }
+}
+
+@media (prefers-contrast: more) and (max-width: 1023.98px) {
+  .header-install-btn {
+    background-color: var(--espresso);
+    border: 2px solid var(--espresso);
+    color: #ffffff;
+  }
+}
+
+/* Print: hide install button */
+@media print {
+  .header-install-btn,
+  .apk-modal-backdrop {
+    display: none !important;
+  }
+}
+
+/* === Install App / APK Help Modal (shown when APK file isn't uploaded yet & native prompt unavailable) === */
+.apk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: rgba(35, 31, 26, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.apk-modal-backdrop[hidden] {
+  display: none;
+}
+
+.apk-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--gold);
+  background-color: var(--white);
+  padding: 1.65rem 1.5rem 1.5rem;
+  color: var(--espresso);
+  box-shadow: 0 24px 60px -20px rgba(35, 31, 26, 0.42);
+}
+
+.apk-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 185, 150, 0.8);
+  background-color: var(--parchment);
+  color: var(--espresso);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.apk-modal-title {
+  margin: 0 2rem 0.45rem 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--espresso);
+}
+
+.apk-modal-intro {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--taupe);
+}
+
+.apk-modal-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.apk-modal-step {
+  border-radius: 0.85rem;
+  border: 1px solid var(--sand-deep);
+  background-color: var(--parchment);
+  padding: 0.75rem 0.9rem;
+}
+
+.apk-modal-step strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--saffron);
+}
+
+.apk-modal-step p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--espresso);
+}
+
+.apk-modal-note {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--taupe);
+}
+
+.apk-modal-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--espresso);
+  color: var(--parchment);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html[lang="gu"] .apk-modal-title {
+  font-family: var(--font-gu-serif);
+  letter-spacing: 0;
+}
+
+html[lang="gu"] .apk-modal-intro,
+html[lang="gu"] .apk-modal-step strong,
+html[lang="gu"] .apk-modal-step p,
+html[lang="gu"] .apk-modal-note,
+html[lang="gu"] .apk-modal-btn {
+  font-family: var(--font-gu-sans);
+  letter-spacing: 0;
 }

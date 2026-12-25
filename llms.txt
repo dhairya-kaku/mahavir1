@@ -9,6 +9,7 @@
 - [Process & Quality](https://mahavirkhakhra.vercel.app/process): Six-step homemade preparation and slow-roasting workflow.
 - [Contact & Visit](https://mahavirkhakhra.vercel.app/contact): Jamnagar address, opening hours, phones, WhatsApp, and email inquiry form.
 - [Privacy Policy](https://mahavirkhakhra.vercel.app/privacy): Privacy terms for the informational showcase website and PWA/app.
+- [Terms & Conditions](https://mahavirkhakhra.vercel.app/terms): Simple usage terms, menu pricing/availability notes, allergen notice, and APK guidance.
 
 ## Flavors & Pack Prices (INR)
 - Biscuit Khakhra: 500g ₹130 | 1kg ₹260

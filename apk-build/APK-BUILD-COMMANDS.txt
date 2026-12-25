@@ -1,0 +1,44 @@
+Mahavir Khakhra Gruh Udyog — Android APK (TWA) Build Steps
+
+NOTE: This folder (apk-build/) is listed in .vercelignore so Vercel will NOT deploy it publicly.
+
+Step 1 — Deploy this updated folder to https://mahavirkhakhra.vercel.app
+Confirm these live URLs return 200 OK:
+  - https://mahavirkhakhra.vercel.app/site.webmanifest
+  - https://mahavirkhakhra.vercel.app/sw.js
+  - https://mahavirkhakhra.vercel.app/.well-known/assetlinks.json
+  - https://mahavirkhakhra.vercel.app/icon-512.png
+  - https://mahavirkhakhra.vercel.app/icon-maskable-512.png
+  - https://mahavirkhakhra.vercel.app/screenshots/desktop-home.webp
+  - https://mahavirkhakhra.vercel.app/screenshots/mobile-menu.webp
+
+Step 2 — Generate your APK (choose ONE option)
+
+Option A — PWABuilder (easiest, no-code web tool):
+  1. Open https://www.pwabuilder.com/ and enter https://mahavirkhakhra.vercel.app
+  2. Check that Manifest, Service Worker, Icons, and Screenshots all pass.
+  3. Select Package for stores -> Android -> Download.
+  4. The downloaded zip contains: app-release-signed.apk, app-release-bundle.aab,
+     signing.keystore, and assetlinks.json. Save your keystore and password safely!
+
+Option B — Bubblewrap CLI (uses apk-build/twa-manifest.json):
+  1. Install Node.js, then run: npm i -g @bubblewrap/cli
+  2. Inside this apk-build/ folder, run:
+       bubblewrap update
+       bubblewrap build
+     (Or start fresh with: bubblewrap init --manifest https://mahavirkhakhra.vercel.app/site.webmanifest)
+  3. Bubblewrap outputs app-release-signed.apk and app-release-bundle.aab.
+
+Step 3 — Remove the browser URL bar inside the APK:
+  1. Copy the SHA-256 fingerprint from your generated signing keystore
+     (or from the downloaded assetlinks.json / Play Console App Signing key).
+  2. Replace REPLACE_WITH_YOUR_RELEASE_KEY_SHA256_FINGERPRINT inside
+     .well-known/assetlinks.json (and confirm package_name matches com.mahavirkhakhra.twa).
+  3. Redeploy to Vercel and verify https://mahavirkhakhra.vercel.app/.well-known/assetlinks.json
+     serves valid JSON with Content-Type: application/json and zero redirects.
+
+Step 4 — Enable direct APK download from the mobile/tablet header button:
+  1. Rename your signed APK (app-release-signed.apk) to: mahavir-khakhra.apk
+  2. Place it in the root folder next to index.html (mahavir1-main/mahavir-khakhra.apk).
+  3. Redeploy to Vercel. The phone/tablet header Install button will automatically
+     detect /mahavir-khakhra.apk and download it directly (hidden on PC >= 1024px).

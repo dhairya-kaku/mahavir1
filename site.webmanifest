@@ -2,7 +2,8 @@
   "id": "/",
   "name": "Mahavir Khakhra Gruh Udyog",
   "short_name": "Mahavir Khakhra",
-  "description": "Authentic homemade Gujarati khakhra in Jamnagar, Gujarat — 100% wheat, 0% maida.",
+  "description": "Authentic homemade Gujarati khakhra in Jamnagar, Gujarat — 100% wheat, 0% maida. Browse 6 flavors, 500g & 1kg pack prices, and contact our family kitchen.",
+  "dir": "ltr",
   "lang": "en-IN",
   "start_url": "/?source=pwa",
   "scope": "/",
@@ -14,6 +15,13 @@
   "orientation": "portrait-primary",
   "background_color": "#FAF7F2",
   "theme_color": "#B85D19",
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "categories": [
     "food",
     "shopping",
@@ -43,6 +51,22 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/desktop-home.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Mahavir Khakhra Gruh Udyog desktop home screen showing brand story and flavors"
+    },
+    {
+      "src": "/screenshots/mobile-menu.webp",
+      "sizes": "720x1280",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Mobile menu card showing all 6 homemade khakhra flavors and 500g / 1kg INR prices"
     }
   ],
   "shortcuts": [

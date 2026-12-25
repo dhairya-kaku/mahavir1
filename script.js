@@ -1,16 +1,5 @@
 /* Mahavir Khakhra Gruh Udyog — Shared Vanilla JS */
 (function () {
-  // 1. Mobile Navigation Drawer Toggle
-  var toggle = document.getElementById('mobile-toggle');
-  var menu = document.getElementById('mobile-menu');
-  if (toggle && menu) {
-    toggle.addEventListener('click', function () {
-      var isOpen = toggle.classList.toggle('open');
-      menu.classList.toggle('is-open', isOpen);
-      toggle.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-
   // 2. Graceful Image Fallback (replaces inline onerror clutter & ensures CSP friendliness)
   document.querySelectorAll('img[data-fallback]').forEach(function (img) {
     function showFallback() {
@@ -152,29 +141,144 @@
   // 9. Register Service Worker (required for offline support & Android APK / TWA)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function () {});
+      navigator.serviceWorker
+        .register('/sw.js', { updateViaCache: 'none' })
+        .then(function (reg) {
+          reg.update().catch(function () {});
+        })
+        .catch(function () {});
     });
   }
 
-  // 10. PWA Install Prompt (shows #pwa-install-btn only when installable)
+  // 10. Mobile & Tablet Header APK Install / Download + PWA Prompt
+  var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+  if (isStandalone) {
+    document.documentElement.classList.add('is-standalone');
+  }
+
   var deferredPrompt = null;
-  var installBtn = document.getElementById('pwa-install-btn');
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    deferredPrompt = e;
-    if (installBtn) installBtn.hidden = false;
-  });
-  if (installBtn) {
-    installBtn.addEventListener('click', function () {
-      if (!deferredPrompt) return;
+  var heroInstallBtn = document.getElementById('pwa-install-btn');
+  var headerInstallBtn = document.getElementById('header-apk-install');
+  var APK_URL = '/mahavir-khakhra.apk';
+  var apkModal = null;
+
+  function tr(key, fallback) {
+    return window.MK_I18N && window.MK_I18N.t ? window.MK_I18N.t(key, fallback) : fallback;
+  }
+
+  function closeApkModal() {
+    if (!apkModal) return;
+    apkModal.hidden = true;
+  }
+
+  function renderApkModalCopy() {
+    if (!apkModal) return;
+    apkModal.querySelector('.apk-modal-close').setAttribute('aria-label', tr('hinstall.closeAria', 'Close install instructions'));
+    apkModal.querySelector('.apk-modal-title').textContent = tr('hinstall.modalTitle', 'Install Mahavir Khakhra App');
+    apkModal.querySelector('.apk-modal-intro').textContent = tr('hinstall.modalIntro', 'Add Mahavir Khakhra to your home screen for quick menu and contact access.');
+    apkModal.querySelector('[data-step="android-title"]').textContent = tr('hinstall.androidTitle', 'Android (Chrome)');
+    apkModal.querySelector('[data-step="android-body"]').textContent = tr('hinstall.androidStep', "Tap the menu icon (⋮) at the top right, then choose 'Install app' or 'Add to Home screen'.");
+    apkModal.querySelector('[data-step="ios-title"]').textContent = tr('hinstall.iosTitle', 'iPhone / iPad (Safari)');
+    apkModal.querySelector('[data-step="ios-body"]').textContent = tr('hinstall.iosStep', "Tap the Share button, then choose 'Add to Home Screen'.");
+    apkModal.querySelector('.apk-modal-note').textContent = tr('hinstall.apkNote', 'Once the direct APK package is uploaded, tapping this button will download it directly.');
+    apkModal.querySelector('.apk-modal-btn').textContent = tr('hinstall.closeBtn', 'Got it');
+  }
+
+  function openApkModal() {
+    if (!apkModal) {
+      apkModal = document.createElement('div');
+      apkModal.className = 'apk-modal-backdrop';
+      apkModal.setAttribute('role', 'dialog');
+      apkModal.setAttribute('aria-modal', 'true');
+      apkModal.setAttribute('aria-labelledby', 'apk-modal-heading');
+      apkModal.innerHTML =
+        '<div class="apk-modal-card">' +
+          '<button type="button" class="apk-modal-close">&times;</button>' +
+          '<h2 id="apk-modal-heading" class="apk-modal-title"></h2>' +
+          '<p class="apk-modal-intro"></p>' +
+          '<div class="apk-modal-steps">' +
+            '<div class="apk-modal-step"><strong data-step="android-title"></strong><p data-step="android-body"></p></div>' +
+            '<div class="apk-modal-step"><strong data-step="ios-title"></strong><p data-step="ios-body"></p></div>' +
+          '</div>' +
+          '<p class="apk-modal-note"></p>' +
+          '<button type="button" class="apk-modal-btn"></button>' +
+        '</div>';
+      document.body.appendChild(apkModal);
+      apkModal.querySelector('.apk-modal-close').addEventListener('click', closeApkModal);
+      apkModal.querySelector('.apk-modal-btn').addEventListener('click', closeApkModal);
+      apkModal.addEventListener('click', function (ev) {
+        if (ev.target === apkModal) closeApkModal();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && apkModal && !apkModal.hidden) closeApkModal();
+      });
+      document.addEventListener('mk:langchange', renderApkModalCopy);
+    }
+    renderApkModalCopy();
+    apkModal.hidden = false;
+  }
+
+  function triggerApkDownload() {
+    var a = document.createElement('a');
+    a.href = APK_URL;
+    a.download = 'mahavir-khakhra.apk';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 100);
+  }
+
+  function runInstallFallback() {
+    if (deferredPrompt) {
       deferredPrompt.prompt();
       deferredPrompt.userChoice.finally(function () {
         deferredPrompt = null;
-        installBtn.hidden = true;
+        if (heroInstallBtn) heroInstallBtn.hidden = true;
       });
+      return;
+    }
+    openApkModal();
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (heroInstallBtn && !isStandalone) heroInstallBtn.hidden = false;
+  });
+
+  if (heroInstallBtn) {
+    heroInstallBtn.addEventListener('click', runInstallFallback);
+  }
+
+  if (headerInstallBtn) {
+    headerInstallBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (location.protocol !== 'https:' && location.protocol !== 'http:') {
+        openApkModal();
+        return;
+      }
+      fetch(APK_URL, { method: 'HEAD', cache: 'no-store' })
+        .then(function (res) {
+          var ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (res.ok && ct.indexOf('text/html') === -1) {
+            triggerApkDownload();
+          } else {
+            runInstallFallback();
+          }
+        })
+        .catch(function () {
+          runInstallFallback();
+        });
     });
   }
+
   window.addEventListener('appinstalled', function () {
-    if (installBtn) installBtn.hidden = true;
+    deferredPrompt = null;
+    document.documentElement.classList.add('is-standalone');
+    if (heroInstallBtn) heroInstallBtn.hidden = true;
+    closeApkModal();
   });
 })();
