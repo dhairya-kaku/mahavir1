@@ -11,7 +11,7 @@
   "navigationDividerColor": "#E9DFCE",
   "navigationDividerColorDark": "#3D352C",
   "backgroundColor": "#FAF7F2",
-  "enableNotifications": false,
+  "enableNotifications": true,
   "startUrl": "/?source=pwa",
   "iconUrl": "https://mahavirkhakhra.vercel.app/icon-512.png",
   "maskableIconUrl": "https://mahavirkhakhra.vercel.app/icon-maskable-512.png",

@@ -42,3 +42,13 @@ Step 4 — Enable direct APK download from the mobile/tablet header button:
   2. Place it in the root folder next to index.html (mahavir1-main/mahavir-khakhra.apk).
   3. Redeploy to Vercel. The phone/tablet header Install button will automatically
      detect /mahavir-khakhra.apk and download it directly (hidden on PC >= 1024px).
+
+Step 5 — Welcome Notification With Logo:
+  - Opening the APK / installed app automatically shows an in-app welcome notification
+    banner with logo.png once per app launch (no permission prompt required).
+  - twa-manifest.json has enableNotifications: true so rebuilding your APK enables
+    Android TWA notification delegation. If a user taps 'Turn on alerts' inside the
+    welcome banner and allows notifications, a real Android status-bar notification
+    with icon-192.png and notification-badge.png also appears once per app launch.
+  - To preview the welcome banner anytime in a normal browser tab, visit:
+    https://mahavirkhakhra.vercel.app/?preview-welcome=1

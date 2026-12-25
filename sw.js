@@ -1,5 +1,5 @@
 /* Mahavir Khakhra Gruh Udyog — Service Worker (Strict Offline Fallback + Fresh CSS/JS) */
-const CACHE_VERSION = "mahavir-khakhra-v11";
+const CACHE_VERSION = "mahavir-khakhra-v15";
 const OFFLINE_CACHE_KEY = "/offline.html";
 
 // Only static assets needed by offline.html and PWA/APK icons.
@@ -19,7 +19,8 @@ const STATIC_PRECACHE_URLS = [
   "/favicon.ico",
   "/favicon-48x48.png",
   "/favicon-96x96.png",
-  "/favicon-144x144.png"
+  "/favicon-144x144.png",
+  "/notification-badge.png"
 ];
 
 async function cacheOfflinePage(cache) {
@@ -190,5 +191,26 @@ self.addEventListener("fetch", (event) => {
         .catch(() => cached);
       return cached || networkFetch;
     })
+  );
+});
+
+// Handle tapping a welcome notification in the Android notification shade
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then((clientList) => {
+        for (const client of clientList) {
+          if (client.url && "focus" in client) {
+            return client.focus();
+          }
+        }
+        if (self.clients.openWindow) {
+          return self.clients.openWindow(targetUrl);
+        }
+        return undefined;
+      })
   );
 });

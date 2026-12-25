@@ -49,7 +49,7 @@
   <script>(function(){try{var p=new URLSearchParams(location.search).get('lang');var l=(p==='gu'||p==='en')?p:localStorage.getItem('mk_lang');if(l==='gu'){document.documentElement.lang='gu';document.documentElement.setAttribute('data-lang','gu');}}catch(e){}})();</script>
   <script>document.documentElement.classList.add('js-reveal');</script>
   <style id="critical-responsive-guard">.mobile-bottom-nav,.header-install-btn{display:none}@media screen and (min-width:1024px){.mobile-bottom-nav,.header-install-btn{display:none!important}}</style>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -157,8 +157,8 @@
           <span class="header-install-label-full" data-i18n="hinstall.label">Install</span>
         </a>
         <div class="lang-toggle" role="group" aria-label="Choose language" data-i18n-aria="aria.langSwitch">
-          <button type="button" class="lang-toggle-btn is-active" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
-          <button type="button" class="lang-toggle-btn" data-set-lang="gu" aria-pressed="false" lang="gu">ગુ</button>
+          <button type="button" class="lang-toggle-btn is-active" data-set-lang="en" aria-pressed="true" lang="en">ENG</button>
+          <button type="button" class="lang-toggle-btn" data-set-lang="gu" aria-pressed="false" lang="gu">GUJ</button>
         </div>
         <div class="header-cta-wrap">
         <a href="menu.html" class="btn-header-menu" data-i18n-html="nav.exploreMenu">
@@ -212,10 +212,18 @@
         </div>
 
         <div>
-          <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;color:#231f1a;margin-bottom:0.4rem;"><span data-i18n="terms.s4.title">4. Optional Web App (PWA) &amp; Android APK</span></h2>
+          <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;color:#231f1a;margin-bottom:0.4rem;"><span data-i18n="terms.s4.title">4. Optional Web App (PWA), Android APK &amp; Welcome Notifications</span></h2>
           <p data-i18n-html="terms.s4.text">
-            Installing the site to your home screen or downloading an optional Android APK is completely optional. Only download official app packages directly from <strong>mahavirkhakhra.vercel.app</strong> or from our family team. When your device is offline, the app shows an offline notice screen instead of cached menu pages so you do not rely on outdated availability or pricing.
+            Adding this site to your home screen or downloading an optional Android APK is completely optional. Only download official app packages directly from <strong>mahavirkhakhra.vercel.app</strong> or from our family team. Opening the installed app displays a brief in-app welcome banner with our logo once per launch (no permission needed). Optional Android status-bar welcome notifications are sent strictly locally only after you grant notification permission, depend on your device settings, and are not guaranteed on every device. We do not use background GPS/location tracking or marketing push alerts. When offline, the app shows an offline notice screen instead of cached menu pages so you do not rely on outdated prices or availability.
           </p>
+          <div class="legal-steps-box">
+            <h3 class="legal-steps-title" data-i18n="terms.s4.stepsTitle">Using the App, APK &amp; Alerts Safely</h3>
+            <ul class="legal-steps-list">
+              <li data-i18n-html="terms.s4.step1"><strong>Step 1 &mdash; Install from an official source:</strong> Use your browser&rsquo;s <em>Install app / Add to Home screen</em> option, or download the official APK only from <strong>mahavirkhakhra.vercel.app</strong>. For direct APK files, Android may ask you to allow installs from your browser once.</li>
+              <li data-i18n-html="terms.s4.step2"><strong>Step 2 &mdash; Optional welcome alerts:</strong> Tap <em>Turn on alerts</em> inside the app&rsquo;s welcome banner only if you want a local status-bar welcome notification with our logo. You can skip it and continue using the app normally.</li>
+              <li data-i18n-html="terms.s4.step3"><strong>Step 3 &mdash; Manage or remove anytime:</strong> Turn off notifications or clear stored app data anytime in your device or browser settings (see step-by-step details in our <a href="privacy.html" style="color:#b85d19;font-weight:600;">Privacy Policy</a>), or uninstall the app normally.</li>
+            </ul>
+          </div>
         </div>
 
         <div>
@@ -369,7 +377,7 @@
         </a>
       </div>
     </nav>
-  <script src="i18n.js?v=11" defer></script>
-  <script src="script.js?v=11" defer></script>
+  <script src="i18n.js?v=15" defer></script>
+  <script src="script.js?v=15" defer></script>
 </body>
 </html>

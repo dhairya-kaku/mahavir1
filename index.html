@@ -156,7 +156,7 @@
     </script>
     <!-- Pure Vanilla Stylesheet (Zero Tailwind CSS) -->
     <style id="critical-responsive-guard">.mobile-bottom-nav,.header-install-btn{display:none}@media screen and (min-width:1024px){.mobile-bottom-nav,.header-install-btn{display:none!important}}</style>
-    <link rel="stylesheet" href="styles.css?v=12" />
+    <link rel="stylesheet" href="styles.css?v=15" />
 <!-- Structured Data (Schema.org JSON-LD @graph) -->
     <script type="application/ld+json">
 {
@@ -1785,7 +1785,8 @@ body.lr-lock {
           <span class="hk-ticker-star" aria-hidden="true">&#10022;</span>
           <div class="hk-ticker-viewport">
             <p id="hk-ticker-text" class="hk-ticker-text" aria-live="off">
-              Authentic homemade Gujarati khakhra &mdash; crafted with 99% whole wheat.
+              Authentic homemade Gujarati khakhra &mdash; crafted with 99%
+              whole wheat.
             </p>
           </div>
           <div class="hk-ticker-controls">
@@ -1856,7 +1857,7 @@ body.lr-lock {
         <div class="hk-std-grid">
           <article class="hk-std-card reveal">
             <span class="hk-std-num">01</span>
-            <h3 class="hk-std-title" data-i18n="home.std.1.title">99% wheat</h3>
+            <h3 class="hk-std-title" data-i18n="home.std.1.title">99% Wheat</h3>
             <p class="hk-std-text" data-i18n-html="home.std.1.text">
               Dough is prepared strictly with whole wheat flour rather than
               refined maida, giving every khakhra a hearty, familiar homemade
@@ -2336,8 +2337,8 @@ body.lr-lock {
       </div>
     </nav>
 
-    <script src="i18n.js?v=12" defer></script>
-    <script src="script.js?v=12" defer></script>
+    <script src="i18n.js?v=15" defer></script>
+    <script src="script.js?v=15" defer></script>
     <!-- Redirect legacy hash URLs (#about, #menu, etc.) to clean pages -->
     <script>
       (function () {
@@ -2645,6 +2646,7 @@ body.lr-lock {
         document.body.classList.remove('lr-lock');
         window.removeEventListener('wheel', absorbWheel);
         overlay.remove();
+        try { document.dispatchEvent(new CustomEvent('mk:introdone')); } catch (e) {}
       }, 360);
     }
 

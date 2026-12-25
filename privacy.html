@@ -49,7 +49,7 @@
   <script>(function(){try{var p=new URLSearchParams(location.search).get('lang');var l=(p==='gu'||p==='en')?p:localStorage.getItem('mk_lang');if(l==='gu'){document.documentElement.lang='gu';document.documentElement.setAttribute('data-lang','gu');}}catch(e){}})();</script>
     <script>document.documentElement.classList.add('js-reveal');</script>
   <style id="critical-responsive-guard">.mobile-bottom-nav,.header-install-btn{display:none}@media screen and (min-width:1024px){.mobile-bottom-nav,.header-install-btn{display:none!important}}</style>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -157,8 +157,8 @@
           <span class="header-install-label-full" data-i18n="hinstall.label">Install</span>
         </a>
         <div class="lang-toggle" role="group" aria-label="Choose language" data-i18n-aria="aria.langSwitch">
-          <button type="button" class="lang-toggle-btn is-active" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
-          <button type="button" class="lang-toggle-btn" data-set-lang="gu" aria-pressed="false" lang="gu">ગુ</button>
+          <button type="button" class="lang-toggle-btn is-active" data-set-lang="en" aria-pressed="true" lang="en">ENG</button>
+          <button type="button" class="lang-toggle-btn" data-set-lang="gu" aria-pressed="false" lang="gu">GUJ</button>
         </div>
         <div class="header-cta-wrap">
         <a href="menu.html" class="btn-header-menu" data-i18n-html="nav.exploreMenu">
@@ -183,7 +183,7 @@
         <p class="page-hero-eyebrow" data-i18n-html="privacy.hero.eyebrow">&#10022; Transparency &amp; Trust</p>
         <h1 class="page-hero-title" data-i18n="privacy.hero.title">Privacy Policy</h1>
         <p class="page-hero-subtitle" data-i18n-html="privacy.hero.sub">
-          Last updated: December 25, 2026 &bull; Applies to mahavirkhakhra.vercel.app and any packaged mobile app (PWA / Android TWA) version of this site.
+          Last updated: December 25, 2026 &bull; Applies to mahavirkhakhra.vercel.app and any packaged mobile app (PWA / Android TWA / APK) version of this site.
         </p>
       </div>
     </section>
@@ -205,10 +205,18 @@
         </div>
 
         <div>
-          <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;color:#231f1a;margin-bottom:0.4rem;"><span data-i18n="privacy.s3.title">3. Local Offline Caching, Language Preference &amp; App Behavior</span></h2>
+          <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;color:#231f1a;margin-bottom:0.4rem;"><span data-i18n="privacy.s3.title">3. Local Storage, Offline Caching &amp; App Notifications</span></h2>
           <p data-i18n-html="privacy.s3.text">
-            When browsed or installed as a Progressive Web App (PWA) or Android Trusted Web Activity (TWA), a local service worker stores an offline notice page (<code>offline.html</code>) and basic static assets (styles, scripts, icons, and the web manifest) in your browser or app cache so an offline screen can appear without internet access. Your selected language preference (<code>EN</code> / <code>ગુ</code>) is also saved locally on your device using <code>localStorage</code>. You can clear this data anytime through your browser or device app settings.
+            When browsed or installed as a Progressive Web App (PWA) or Android Trusted Web Activity (TWA / APK), a local service worker stores an offline notice page (<code>offline.html</code>) and basic static assets (styles, scripts, icons, the notification badge, and the web manifest) in your browser or app cache so an offline screen can appear without internet access. On your device only, we store: <code>mk_lang</code> (<code>localStorage</code>) for your <code>ENG</code> / <code>GUJ</code> choice, <code>mk_intro_seen</code> (<code>localStorage</code> / <code>sessionStorage</code>) so the first-visit welcome animation plays once, and <code>mk_welcome_shown</code> (<code>sessionStorage</code>) so the in-app welcome banner appears once per app launch. If you tap &ldquo;Turn on alerts&rdquo; and grant permission, the app displays a local welcome notification with our logo; we do not use remote push tracking servers. This website also blocks GPS/location, camera, and microphone permissions (<code>Permissions-Policy</code>) and does not perform background or proximity tracking.
           </p>
+          <div class="legal-steps-box">
+            <h3 class="legal-steps-title" data-i18n="privacy.s3.stepsTitle">How to Turn Off Notifications or Clear Local Data</h3>
+            <ul class="legal-steps-list">
+              <li data-i18n-html="privacy.s3.step1"><strong>Android App / APK (Notifications):</strong> Open <em>Settings &rarr; Apps &rarr; Mahavir Khakhra &rarr; Notifications</em> and toggle notifications off.</li>
+              <li data-i18n-html="privacy.s3.step2"><strong>Browser (Notifications):</strong> Tap the site-info icon beside the address bar &rarr; <em>Permissions / Site settings &rarr; Notifications</em> &rarr; choose <em>Block</em>.</li>
+              <li data-i18n-html="privacy.s3.step3"><strong>Clear Cache &amp; Saved Preferences:</strong> On Android, go to <em>Settings &rarr; Apps &rarr; Mahavir Khakhra &rarr; Storage &amp; cache &rarr; Clear storage / Clear cache</em>. In Chrome, open <em>Site settings &rarr; Delete &amp; reset</em> (this resets language, animation, and offline files).</li>
+            </ul>
+          </div>
         </div>
 
         <div>
@@ -355,7 +363,7 @@
         </a>
       </div>
     </nav>
-  <script src="i18n.js?v=11" defer></script>
-    <script src="script.js?v=11" defer></script>
+  <script src="i18n.js?v=15" defer></script>
+    <script src="script.js?v=15" defer></script>
 </body>
 </html>

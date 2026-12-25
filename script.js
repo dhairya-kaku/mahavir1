@@ -281,4 +281,207 @@
     if (heroInstallBtn) heroInstallBtn.hidden = true;
     closeApkModal();
   });
+
+  // 11. APK / Installed PWA Launch Welcome Notification (With Brand Logo)
+  (function initWelcomeNotification() {
+    if (document.body && document.body.getAttribute('data-page') === 'offline') return;
+
+    var WELCOME_SESSION_KEY = 'mk_welcome_shown';
+    var urlParams = new URLSearchParams(window.location.search);
+    var isPreview = urlParams.get('preview-welcome') === '1';
+    var isPwaStart = urlParams.get('source') === 'pwa';
+    var isAppLaunch = isStandalone || isPwaStart || isPreview;
+
+    if (!isAppLaunch) return;
+
+    if (!isPreview) {
+      try {
+        if (window.sessionStorage.getItem(WELCOME_SESSION_KEY) === '1') return;
+        window.sessionStorage.setItem(WELCOME_SESSION_KEY, '1');
+      } catch (e) {}
+    }
+
+    var toastEl = null;
+    var dismissTimer = null;
+    var remainingMs = 6200;
+    var timerStart = 0;
+    var isPaused = false;
+    var closed = false;
+
+    function fireSystemWelcomeNotification() {
+      if (!('Notification' in window) || !('serviceWorker' in navigator)) return;
+      if (Notification.permission !== 'granted') return;
+
+      var title = tr('welcome.sysTitle', 'Welcome to Mahavir Khakhra Gruh Udyog!');
+      var body = tr('welcome.body', 'Fresh 99% wheat Gujarati khakhra from Jamnagar.');
+
+      navigator.serviceWorker.ready
+        .then(function (reg) {
+          if (!reg || !reg.showNotification) return;
+          return reg.showNotification(title, {
+            body: body,
+            icon: '/icon-192.png',
+            badge: '/notification-badge.png',
+            tag: 'mk-welcome',
+            renotify: false,
+            lang: (window.MK_I18N && window.MK_I18N.getLang && window.MK_I18N.getLang() === 'gu') ? 'gu' : 'en-IN',
+            data: { url: '/' }
+          });
+        })
+        .catch(function () {});
+    }
+
+    function renderWelcomeCopy() {
+      if (!toastEl) return;
+      toastEl.querySelector('.mk-welcome-meta').textContent = tr('welcome.meta', 'Mahavir Khakhra • Welcome');
+      toastEl.querySelector('.mk-welcome-title').textContent = tr('welcome.title', 'Welcome to Mahavir Khakhra!');
+      toastEl.querySelector('.mk-welcome-body').textContent = tr('welcome.body', 'Fresh 99% wheat Gujarati khakhra from Jamnagar.');
+      toastEl.querySelector('.mk-welcome-close').setAttribute('aria-label', tr('welcome.closeAria', 'Dismiss welcome notification'));
+      var allowBtn = toastEl.querySelector('.mk-welcome-allow-btn');
+      if (allowBtn) {
+        allowBtn.querySelector('.mk-welcome-allow-text').textContent = tr('welcome.allowBtn', 'Turn on alerts');
+        var canAsk = ('Notification' in window) && ('serviceWorker' in navigator) && Notification.permission === 'default';
+        allowBtn.hidden = !canAsk;
+      }
+    }
+
+    function clearDismissTimer() {
+      if (dismissTimer !== null) {
+        window.clearTimeout(dismissTimer);
+        dismissTimer = null;
+      }
+    }
+
+    function closeToast() {
+      if (closed || !toastEl) return;
+      closed = true;
+      clearDismissTimer();
+      toastEl.classList.remove('is-open', 'is-running');
+      window.setTimeout(function () {
+        if (toastEl && toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
+      }, 450);
+    }
+
+    function startDismissTimer() {
+      if (closed || isPaused) return;
+      clearDismissTimer();
+      timerStart = Date.now();
+      dismissTimer = window.setTimeout(closeToast, remainingMs);
+    }
+
+    function pauseTimer() {
+      if (closed || isPaused || !toastEl) return;
+      isPaused = true;
+      clearDismissTimer();
+      remainingMs = Math.max(800, remainingMs - (Date.now() - timerStart));
+      toastEl.classList.add('is-paused');
+    }
+
+    function resumeTimer() {
+      if (closed || !isPaused || !toastEl) return;
+      isPaused = false;
+      toastEl.classList.remove('is-paused');
+      startDismissTimer();
+    }
+
+    function showToast() {
+      if (toastEl) return;
+      toastEl = document.createElement('div');
+      toastEl.className = 'mk-welcome-toast no-print';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      toastEl.innerHTML =
+        '<div class="mk-welcome-row">' +
+          '<div class="mk-welcome-logo-wrap">' +
+            '<img src="/logo.png" alt="" width="44" height="44" class="mk-welcome-logo" />' +
+            '<span class="mk-welcome-fallback" aria-hidden="true">MK</span>' +
+          '</div>' +
+          '<div class="mk-welcome-content">' +
+            '<p class="mk-welcome-meta"></p>' +
+            '<p class="mk-welcome-title"></p>' +
+            '<p class="mk-welcome-body"></p>' +
+            '<div class="mk-welcome-actions">' +
+              '<button type="button" class="mk-welcome-allow-btn" hidden>' +
+                '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>' +
+                '<span class="mk-welcome-allow-text"></span>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="mk-welcome-close">&times;</button>' +
+        '</div>' +
+        '<div class="mk-welcome-progress" aria-hidden="true"><div class="mk-welcome-progress-bar"></div></div>';
+
+      var logoImg = toastEl.querySelector('.mk-welcome-logo');
+      var logoFb = toastEl.querySelector('.mk-welcome-fallback');
+      logoImg.addEventListener('error', function () {
+        logoImg.style.display = 'none';
+        logoFb.style.display = 'flex';
+      });
+
+      toastEl.querySelector('.mk-welcome-close').addEventListener('click', closeToast);
+
+      var allowBtn = toastEl.querySelector('.mk-welcome-allow-btn');
+      allowBtn.addEventListener('click', function () {
+        if (!('Notification' in window)) return;
+        pauseTimer();
+        Notification.requestPermission()
+          .then(function (result) {
+            if (result === 'granted') {
+              allowBtn.hidden = true;
+              fireSystemWelcomeNotification();
+            } else {
+              allowBtn.hidden = true;
+            }
+          })
+          .catch(function () {})
+          .finally(function () {
+            remainingMs = 2600;
+            resumeTimer();
+          });
+      });
+
+      toastEl.addEventListener('mouseenter', pauseTimer);
+      toastEl.addEventListener('mouseleave', resumeTimer);
+      toastEl.addEventListener('focusin', pauseTimer);
+      toastEl.addEventListener('focusout', function (ev) {
+        if (!toastEl.contains(ev.relatedTarget)) resumeTimer();
+      });
+
+      document.addEventListener('mk:langchange', renderWelcomeCopy);
+      renderWelcomeCopy();
+      document.body.appendChild(toastEl);
+
+      // Animate in on next frame
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          if (closed || !toastEl) return;
+          toastEl.classList.add('is-open', 'is-running');
+          startDismissTimer();
+        });
+      });
+
+      // If OS permission was already granted previously, also show the Android status-bar notification
+      if (('Notification' in window) && Notification.permission === 'granted' && !isPreview) {
+        fireSystemWelcomeNotification();
+      }
+    }
+
+    function launchWhenReady() {
+      var overlay = document.getElementById('lrOverlay');
+      var overlayVisible = overlay && !document.documentElement.classList.contains('lr-seen');
+      if (overlayVisible) {
+        document.addEventListener('mk:introdone', function () {
+          window.setTimeout(showToast, 280);
+        }, { once: true });
+      } else {
+        window.setTimeout(showToast, 450);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', launchWhenReady);
+    } else {
+      launchWhenReady();
+    }
+  })();
 })();
