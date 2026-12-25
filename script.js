@@ -548,6 +548,22 @@
       waBuilderSend.href = 'https://wa.me/919428125019?text=' + encodeURIComponent(msg);
     }
     waBuilderList.addEventListener('input', updateWaBuilder);
+    waBuilderList.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('.wa-step-btn') : null;
+      if (!btn || !waBuilderList.contains(btn)) return;
+      var stepper = btn.closest('.wa-stepper');
+      var inp = stepper ? stepper.querySelector('input[type="number"]') : null;
+      if (!inp) return;
+      var delta = parseInt(btn.getAttribute('data-step'), 10) || 0;
+      var cur = parseInt(inp.value, 10) || 0;
+      var minVal = parseInt(inp.getAttribute('min'), 10);
+      var maxVal = parseInt(inp.getAttribute('max'), 10);
+      if (isNaN(minVal)) minVal = 0;
+      if (isNaN(maxVal)) maxVal = 50;
+      var next = Math.max(minVal, Math.min(maxVal, cur + delta));
+      inp.value = String(next);
+      updateWaBuilder();
+    });
     if (waBuilderClear) {
       waBuilderClear.addEventListener('click', function () {
         waBuilderList.querySelectorAll('input[type="number"]').forEach(function (inp) { inp.value = '0'; });

@@ -5239,3 +5239,102 @@ html[lang="gu"] .legal-steps-list {
   color: #9e4b12;
   border: 1px solid rgba(184, 93, 25, 0.3);
 }
+
+/* === WhatsApp Inquiry List + / - Stepper Controls === */
+.wa-qty-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.wa-qty-label {
+  min-width: 2rem;
+  text-align: right;
+  color: var(--taupe);
+}
+
+.wa-stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--gold);
+  background-color: var(--white);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(35, 31, 26, 0.06);
+}
+
+.wa-step-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background-color: transparent;
+  color: var(--espresso);
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.wa-step-btn:hover {
+  background-color: rgba(184, 93, 25, 0.12);
+  color: var(--saffron);
+}
+
+.wa-step-btn:active {
+  background-color: var(--saffron);
+  color: var(--white);
+}
+
+.wa-step-btn:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: -2px;
+}
+
+.wa-stepper input[type="number"] {
+  width: 2.1rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--espresso);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.wa-stepper input[type="number"]::-webkit-outer-spin-button,
+.wa-stepper input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.wa-stepper input[type="number"]:focus {
+  outline: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .wa-step-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.08rem;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .wa-item-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
