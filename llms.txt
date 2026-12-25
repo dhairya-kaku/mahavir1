@@ -1,6 +1,6 @@
 # Mahavir Khakhra Gruh Udyog
 
-> Traditional, family-run homemade Gujarati khakhra kitchen in Jamnagar, Gujarat, India. 100% wheat, 0% maida, no artificial colors or preservatives. Honors the legacy of Late Jitendra Fulchandbhai Sanghvi.
+> Traditional, family-run homemade Gujarati khakhra kitchen in Jamnagar, Gujarat, India. 99% wheat, no artificial colors or preservatives. Honors the legacy of Late Jitendra Fulchandbhai Sanghvi.
 
 ## Pages
 - [Home](https://mahavirkhakhra.vercel.app/): Overview, flavor highlights, direct family contacts, and FAQs.

@@ -34,7 +34,7 @@
       },
       "image": "https://mahavirkhakhra.vercel.app/logo.png",
       "telephone": "+91-94281-25019",
-      "description": "Traditional homemade Gujarati khakhra gruh udyog in Jamnagar, Gujarat. Made with 100% wheat, 0% maida, and no preservatives in Biscuit, Masala, Methi, Adu Marcha, Zeera, and Garlic flavors.",
+      "description": "Traditional homemade Gujarati khakhra gruh udyog in Jamnagar, Gujarat. Made with 99% wheat, 0% maida, and no preservatives in Biscuit, Masala, Methi, Adu Marcha, Zeera, and Garlic flavors.",
       "servesCuisine": [
         "Gujarati",
         "Indian Snacks",
@@ -126,7 +126,7 @@
         {
           "@type": "MenuSection",
           "name": "Khakhra Flavors",
-          "description": "Hand-roasted, 100% wheat, 0% maida khakhras available in 500g and 1kg packs.",
+          "description": "Hand-roasted, 99% wheat, 0% maida khakhras available in 500g and 1kg packs.",
           "hasMenuItem": [
             {
               "@type": "MenuItem",
@@ -315,7 +315,7 @@
           "name": "What is Mahavir Khakhra Gruh Udyog?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mahavir Khakhra Gruh Udyog is a traditional, family-run Gujarati khakhra maker in Jamnagar, Gujarat, offering Biscuit, Masala, Methi, Adu Marcha, Zeera, and Garlic khakhras made with 100% wheat and 0% maida."
+            "text": "Mahavir Khakhra Gruh Udyog is a traditional, family-run Gujarati khakhra maker in Jamnagar, Gujarat, offering Biscuit, Masala, Methi, Adu Marcha, Zeera, and Garlic khakhras made with 99% wheat and 0% maida."
           }
         },
         {
