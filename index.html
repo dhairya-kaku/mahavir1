@@ -156,7 +156,7 @@
     </script>
     <!-- Pure Vanilla Stylesheet (Zero Tailwind CSS) -->
     <style id="critical-responsive-guard">.mobile-bottom-nav,.header-install-btn{display:none}@media screen and (min-width:1024px){.mobile-bottom-nav,.header-install-btn{display:none!important}}</style>
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=18" />
 <!-- Structured Data (Schema.org JSON-LD @graph) -->
     <script type="application/ld+json">
 {
@@ -384,7 +384,7 @@
             "Friday",
             "Saturday"
           ],
-          "opens": "09:00:00",
+          "opens": "11:00:00",
           "closes": "20:00:00"
         },
         {
@@ -1618,7 +1618,7 @@ body.lr-lock {
     <!-- Sticky Glassmorphic Light Navigation Bar -->
     <header class="site-header">
       <div class="header-inner">
-        <a href="index.html" class="brand-link">
+        <a href="/" class="brand-link">
           <div class="brand-logo-wrap">
             <img
               src="logo.png"
@@ -1638,13 +1638,13 @@ body.lr-lock {
         </a>
 
         <nav aria-label="Primary Navigation" data-i18n-aria="aria.primaryNav" class="desktop-nav">
-          <a href="index.html" class="nav-link active" aria-current="page" data-i18n="nav.home"
+          <a href="/" class="nav-link active" aria-current="page" data-i18n="nav.home"
             >Home</a
           >
-          <a href="about.html" class="nav-link" data-i18n="nav.about">About</a>
-          <a href="menu.html" class="nav-link" data-i18n="nav.menu">Menu Card</a>
-          <a href="process.html" class="nav-link" data-i18n="nav.process">Process</a>
-          <a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a>
+          <a href="/about" class="nav-link" data-i18n="nav.about">About</a>
+          <a href="/menu" class="nav-link" data-i18n="nav.menu">Menu Card</a>
+          <a href="/process" class="nav-link" data-i18n="nav.process">Process</a>
+          <a href="/contact" class="nav-link" data-i18n="nav.contact">Contact</a>
         </nav>
 
         <div class="header-actions">
@@ -1669,7 +1669,7 @@ body.lr-lock {
           <button type="button" class="lang-toggle-btn" data-set-lang="gu" aria-pressed="false" lang="gu">GUJ</button>
         </div>
         <div class="header-cta-wrap">
-          <a href="menu.html" class="btn-header-menu" data-i18n-html="nav.exploreMenu">
+          <a href="/menu" class="btn-header-menu" data-i18n-html="nav.exploreMenu">
             Explore Menu <span>&rarr;</span>
           </a>
         </div>
@@ -1698,10 +1698,10 @@ body.lr-lock {
             </p>
 
             <div class="cta-group reveal reveal-delay-3">
-              <a href="menu.html" class="btn-primary" data-i18n-html="home.hero.ctaMenu">
+              <a href="/menu" class="btn-primary" data-i18n-html="home.hero.ctaMenu">
                 View Full Menu Card <span>&rarr;</span>
               </a>
-              <a href="about.html" class="btn-outline" data-i18n="home.hero.ctaStory">
+              <a href="/about" class="btn-outline" data-i18n="home.hero.ctaStory">
                 Our Story &amp; Legacy
               </a>
               <button id="pwa-install-btn" type="button" hidden class="btn-outline" data-i18n-html="home.hero.installApp">
@@ -1829,7 +1829,7 @@ body.lr-lock {
             >
           </p>
           <div class="heritage-link-wrap reveal reveal-delay-2">
-            <a href="about.html" class="heritage-link" data-i18n-html="home.heritage.cta">
+            <a href="/about" class="heritage-link" data-i18n-html="home.heritage.cta">
               Read the Heritage Tribute <span>&#8599;</span>
             </a>
           </div>
@@ -1843,7 +1843,7 @@ body.lr-lock {
             <p class="section-eyebrow" data-i18n-html="home.std.eyebrow">&#10022; Why Families Choose Us</p>
             <h2 class="section-title" data-i18n="home.std.title">Traditional Standards, Honest Value</h2>
           </div>
-          <a href="menu.html" class="section-link" data-i18n-html="home.std.link">
+          <a href="/menu" class="section-link" data-i18n-html="home.std.link">
             See Complete Menu Card &rarr;
           </a>
         </div>
@@ -1914,7 +1914,7 @@ body.lr-lock {
               All packs are prepared in Jamnagar with 99% wheat.
               Check the Menu Card for exact per-item rates.
             </p>
-            <a href="menu.html" class="btn-primary" data-i18n-html="home.packs.btn"
+            <a href="/menu" class="btn-primary" data-i18n-html="home.packs.btn"
               >Open Printable Menu <span>&rarr;</span></a
             >
           </div>
@@ -1984,12 +1984,12 @@ body.lr-lock {
             </p>
           </div>
           <div>
-            <a href="menu.html" class="btn-outline" data-i18n-html="home.flavors.btn">Full Printable Menu &rarr;</a>
+            <a href="/menu" class="btn-outline" data-i18n-html="home.flavors.btn">Full Printable Menu &rarr;</a>
           </div>
         </div>
 
         <div class="home-flavor-grid">
-          <a href="contact.html?flavor=Biscuit+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
+          <a href="/contact?flavor=Biscuit+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
             <div class="flavor-media">
               <span class="flavor-badge-num">01</span>
               <span class="flavor-badge-status" data-i18n-html="home.flavors.badge">500g &bull; 1kg</span>
@@ -2003,7 +2003,7 @@ body.lr-lock {
             </div>
           </a>
 
-          <a href="contact.html?flavor=Masala+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
+          <a href="/contact?flavor=Masala+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
             <div class="flavor-media">
               <span class="flavor-badge-num">02</span>
               <span class="flavor-badge-status" data-i18n-html="home.flavors.badge">500g &bull; 1kg</span>
@@ -2017,7 +2017,7 @@ body.lr-lock {
             </div>
           </a>
 
-          <a href="contact.html?flavor=Methi+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
+          <a href="/contact?flavor=Methi+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
             <div class="flavor-media">
               <span class="flavor-badge-num">03</span>
               <span class="flavor-badge-status" data-i18n-html="home.flavors.badge">500g &bull; 1kg</span>
@@ -2031,7 +2031,7 @@ body.lr-lock {
             </div>
           </a>
 
-          <a href="contact.html?flavor=Adu+Marcha+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
+          <a href="/contact?flavor=Adu+Marcha+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
             <div class="flavor-media">
               <span class="flavor-badge-num">04</span>
               <span class="flavor-badge-status" data-i18n-html="home.flavors.badge">500g &bull; 1kg</span>
@@ -2045,7 +2045,7 @@ body.lr-lock {
             </div>
           </a>
 
-          <a href="contact.html?flavor=Zeera+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
+          <a href="/contact?flavor=Zeera+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
             <div class="flavor-media">
               <span class="flavor-badge-num">05</span>
               <span class="flavor-badge-status" data-i18n-html="home.flavors.badge">500g &bull; 1kg</span>
@@ -2059,7 +2059,7 @@ body.lr-lock {
             </div>
           </a>
 
-          <a href="contact.html?flavor=Garlic+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
+          <a href="/contact?flavor=Garlic+Khakhra" class="flavor-card reveal" style="text-decoration:none;color:inherit;">
             <div class="flavor-media">
               <span class="flavor-badge-num">06</span>
               <span class="flavor-badge-status" data-i18n-html="home.flavors.badge">500g &bull; 1kg</span>
@@ -2092,7 +2092,7 @@ body.lr-lock {
             <details class="faq-item">
               <summary><span data-i18n="home.faq.q2">How do I inquire about fresh batches or bulk family orders?</span><span>+</span></summary>
               <div class="faq-answer" data-i18n-html="home.faq.a2">
-                Call Abhay Sanghvi (<a href="tel:+919428125019" style="color:#b85d19;font-weight:600;">94281 25019</a>) or Hiren Sanghvi (<a href="tel:+919428127368" style="color:#b85d19;font-weight:600;">94281 27368</a>), message us on <a href="contact.html" style="color:#b85d19;font-weight:600;">Contact &amp; Visit</a>, or drop by during Mon&ndash;Sat, 9:00 AM&ndash;8:00 PM IST.
+                Call Abhay Sanghvi (<a href="tel:+919428125019" style="color:#b85d19;font-weight:600;">94281 25019</a>) or Hiren Sanghvi (<a href="tel:+919428127368" style="color:#b85d19;font-weight:600;">94281 27368</a>), message us on <a href="/contact" style="color:#b85d19;font-weight:600;">Contact &amp; Visit</a>, or drop by during Mon&ndash;Sat, 11:00 AM&ndash;8:00 PM IST.
               </div>
             </details>
             <details class="faq-item">
@@ -2132,7 +2132,7 @@ body.lr-lock {
               Review our available varieties, 500g and 1kg weights, and INR
               pricing on the printable Menu Card page.
             </p>
-            <a href="menu.html" class="hk-step-link" data-i18n-html="home.step.1.link"
+            <a href="/menu" class="hk-step-link" data-i18n-html="home.step.1.link"
               >View Menu Card <span>&rarr;</span></a
             >
           </article>
@@ -2143,7 +2143,7 @@ body.lr-lock {
               Reach Abhay Sanghvi (94281 25019) or Hiren Sanghvi (94281 27368),
               or send your inquiry via email to check batch readiness.
             </p>
-            <a href="contact.html" class="hk-step-link" data-i18n-html="home.step.2.link"
+            <a href="/contact" class="hk-step-link" data-i18n-html="home.step.2.link"
               >Go to Contact Form <span>&rarr;</span></a
             >
           </article>
@@ -2174,7 +2174,7 @@ body.lr-lock {
               361001
             </address>
             <p class="hk-visit-hours" data-i18n-html="home.visit.hours">
-              <strong>Hours:</strong> Monday &ndash; Saturday, 9:00 AM &ndash;
+              <strong>Hours:</strong> Monday &ndash; Saturday, 11:00 AM &ndash;
               8:00 PM IST &bull; Sunday: Closed / By Prior Appointment
             </p>
           </div>
@@ -2182,7 +2182,7 @@ body.lr-lock {
             <a href="tel:+919428125019" class="hk-btn-gold" data-i18n-html="home.visit.callBtn"
               >&#9742; Call 94281 25019</a
             >
-            <a href="process.html" class="hk-btn-ghost-light" data-i18n-html="home.visit.processBtn"
+            <a href="/process" class="hk-btn-ghost-light" data-i18n-html="home.visit.processBtn"
               >See Our 6-Step Process &rarr;</a
             >
           </div>
@@ -2223,13 +2223,13 @@ body.lr-lock {
           <div class="footer-col-links">
             <p class="footer-heading" data-i18n="footer.exploreHeading">Explore</p>
             <ul class="footer-links">
-              <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-              <li><a href="about.html" data-i18n="nav.aboutFull">About &amp; Legacy</a></li>
-              <li><a href="menu.html" data-i18n="nav.menuFull">Khakhra Menu Card</a></li>
-              <li><a href="process.html" data-i18n="nav.processFull">Process &amp; Quality</a></li>
-              <li><a href="contact.html" data-i18n="nav.contactFull">Contact &amp; Visit</a></li>
-            <li><a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a></li>
-            <li><a href="terms.html" data-i18n="nav.terms">Terms &amp; Conditions</a></li>
+              <li><a href="/" data-i18n="nav.home">Home</a></li>
+              <li><a href="/about" data-i18n="nav.aboutFull">About &amp; Legacy</a></li>
+              <li><a href="/menu" data-i18n="nav.menuFull">Khakhra Menu Card</a></li>
+              <li><a href="/process" data-i18n="nav.processFull">Process &amp; Quality</a></li>
+              <li><a href="/contact" data-i18n="nav.contactFull">Contact &amp; Visit</a></li>
+            <li><a href="/privacy" data-i18n="nav.privacy">Privacy Policy</a></li>
+            <li><a href="/terms" data-i18n="nav.terms">Terms &amp; Conditions</a></li>
             </ul>
           </div>
 
@@ -2277,7 +2277,7 @@ body.lr-lock {
     <!-- Mobile & Tablet Bottom Icon Navigation Bar (Hidden on PC >= 1024px) -->
     <nav class="mobile-bottom-nav no-print" aria-label="Bottom Navigation" data-i18n-aria="aria.bottomNav">
       <div class="mobile-bottom-nav-inner">
-        <a href="index.html" class="bnav-item active" aria-current="page" aria-label="Home" data-i18n-aria="bnav.home">
+        <a href="/" class="bnav-item active" aria-current="page" aria-label="Home" data-i18n-aria="bnav.home">
           <svg class="bnav-svg bnav-icon-outline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M3 10.6 12 3l9 7.6V20a1.5 1.5 0 0 1-1.5 1.5h-4.75v-6a1 1 0 0 0-1-1h-3.5a1 1 0 0 0-1 1v6H4.5A1.5 1.5 0 0 1 3 20v-9.4Z"/>
           </svg>
@@ -2287,7 +2287,7 @@ body.lr-lock {
           <span class="bnav-dot" aria-hidden="true"></span>
         </a>
 
-        <a href="menu.html" class="bnav-item" aria-label="Menu Card" data-i18n-aria="bnav.menu">
+        <a href="/menu" class="bnav-item" aria-label="Menu Card" data-i18n-aria="bnav.menu">
           <svg class="bnav-svg bnav-icon-outline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <rect x="3.25" y="3.25" width="7.25" height="7.25" rx="2.1"/>
             <rect x="13.5" y="3.25" width="7.25" height="7.25" rx="2.1"/>
@@ -2303,7 +2303,7 @@ body.lr-lock {
           <span class="bnav-dot" aria-hidden="true"></span>
         </a>
 
-        <a href="process.html" class="bnav-item" aria-label="Process &amp; Quality" data-i18n-aria="bnav.process">
+        <a href="/process" class="bnav-item" aria-label="Process &amp; Quality" data-i18n-aria="bnav.process">
           <svg class="bnav-svg bnav-icon-outline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <rect x="3.5" y="3.5" width="17" height="17" rx="4.2"/>
             <line x1="8" y1="8.75" x2="16" y2="8.75"/>
@@ -2316,7 +2316,7 @@ body.lr-lock {
           <span class="bnav-dot" aria-hidden="true"></span>
         </a>
 
-        <a href="contact.html" class="bnav-item" aria-label="Contact &amp; Visit" data-i18n-aria="bnav.contact">
+        <a href="/contact" class="bnav-item" aria-label="Contact &amp; Visit" data-i18n-aria="bnav.contact">
           <svg class="bnav-svg bnav-icon-outline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M21.2 4.3 3.4 10.6c-.7.25-.68 1.24.04 1.46l6.75 2.13 2.13 6.75c.22.72 1.21.74 1.46.04l6.3-17.8a.75.75 0 0 0-.88-.88Z"/>
             <line x1="10.2" y1="14.1" x2="20.7" y2="4.7"/>
@@ -2327,7 +2327,7 @@ body.lr-lock {
           <span class="bnav-dot" aria-hidden="true"></span>
         </a>
 
-        <a href="about.html" class="bnav-item bnav-item-avatar" aria-label="About &amp; Legacy" data-i18n-aria="bnav.about">
+        <a href="/about" class="bnav-item bnav-item-avatar" aria-label="About &amp; Legacy" data-i18n-aria="bnav.about">
           <span class="bnav-avatar-ring">
             <img src="logo.png" alt="" width="28" height="28" decoding="async" data-fallback="true" class="bnav-avatar-img" />
             <span class="bnav-avatar-fallback" aria-hidden="true">MK</span>
@@ -2337,8 +2337,8 @@ body.lr-lock {
       </div>
     </nav>
 
-    <script src="i18n.js?v=15" defer></script>
-    <script src="script.js?v=15" defer></script>
+    <script src="i18n.js?v=18" defer></script>
+    <script src="script.js?v=18" defer></script>
     <!-- Redirect legacy hash URLs (#about, #menu, etc.) to clean pages -->
     <script>
       (function () {
@@ -2683,7 +2683,7 @@ body.lr-lock {
           "Fresh batches packed cleanly in 500g & 1kg sizes for everyday homes and families.",
           "Carrying forward the purity and family legacy of Late Jitendra Fulchandbhai Sanghvi.",
           "Transparent INR pack pricing from ₹130 to ₹300 — view our printable Menu Card anytime.",
-          "Open Monday to Saturday, 9:00 AM – 8:00 PM IST at Bhuva Ni Deli, Jamnagar.",
+          "Open Monday to Saturday, 11:00 AM – 8:00 PM IST at Bhuva Ni Deli, Jamnagar.",
           "Informational showcase — call Abhay Sanghvi (94281 25019) or Hiren Sanghvi (94281 27368).",
           "Planning a family or bulk order? Reach us directly by phone, email, or in person in Jamnagar.",
         ];

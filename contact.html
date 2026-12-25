@@ -83,7 +83,7 @@
     <script>document.documentElement.classList.add('js-reveal');</script>
   <!-- Pure Vanilla Stylesheet (Zero Tailwind CSS) -->
   <style id="critical-responsive-guard">.mobile-bottom-nav,.header-install-btn{display:none}@media screen and (min-width:1024px){.mobile-bottom-nav,.header-install-btn{display:none!important}}</style>
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 <!-- Structured Data (Schema.org JSON-LD @graph) -->
   <script type="application/ld+json">
 {
@@ -270,7 +270,7 @@
             "Friday",
             "Saturday"
           ],
-          "opens": "09:00:00",
+          "opens": "11:00:00",
           "closes": "20:00:00"
         },
         {
@@ -302,7 +302,7 @@
   <!-- Sticky Glassmorphic Light Navigation Bar -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand-link">
+      <a href="/" class="brand-link">
         <div class="brand-logo-wrap">
           <img
             src="logo.png"
@@ -322,11 +322,11 @@
       </a>
 
       <nav aria-label="Primary Navigation" data-i18n-aria="aria.primaryNav" class="desktop-nav">
-        <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
-        <a href="about.html" class="nav-link" data-i18n="nav.about">About</a>
-        <a href="menu.html" class="nav-link" data-i18n="nav.menu">Menu Card</a>
-        <a href="process.html" class="nav-link" data-i18n="nav.process">Process</a>
-        <a href="contact.html" class="nav-link active" aria-current="page" data-i18n="nav.contact">Contact</a>
+        <a href="/" class="nav-link" data-i18n="nav.home">Home</a>
+        <a href="/about" class="nav-link" data-i18n="nav.about">About</a>
+        <a href="/menu" class="nav-link" data-i18n="nav.menu">Menu Card</a>
+        <a href="/process" class="nav-link" data-i18n="nav.process">Process</a>
+        <a href="/contact" class="nav-link active" aria-current="page" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -351,7 +351,7 @@
           <button type="button" class="lang-toggle-btn" data-set-lang="gu" aria-pressed="false" lang="gu">GUJ</button>
         </div>
         <div class="header-cta-wrap">
-        <a href="menu.html" class="btn-header-menu" data-i18n-html="nav.exploreMenu">
+        <a href="/menu" class="btn-header-menu" data-i18n-html="nav.exploreMenu">
           Explore Menu <span>&rarr;</span>
         </a>
       </div>
@@ -361,7 +361,7 @@
 
   <main id="main-content">    <nav aria-label="Breadcrumb" data-i18n-aria="aria.breadcrumb" class="breadcrumb-nav">
       <ol class="breadcrumb-list">
-        <li><a href="index.html" class="breadcrumb-link" data-i18n="nav.home">Home</a></li>
+        <li><a href="/" class="breadcrumb-link" data-i18n="nav.home">Home</a></li>
         <li aria-hidden="true" class="breadcrumb-sep">/</li>
         <li aria-current="page" class="breadcrumb-current"><span data-i18n="nav.contactFull">Contact &amp; Visit</span></li>
       </ol>
@@ -391,6 +391,10 @@
           <a href="https://www.google.com/maps/place/Mahavir+khakhra+gruh+udhyog/@22.46583,70.0746353,17z/data=!3m1!4b1!4m6!3m5!1s0x39576bc554e64bdb:0x9963ba3c0ec0795d!8m2!3d22.46583!4d70.0772102!16s%2Fg%2F11k4nddf29?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="directions-link" data-i18n-html="contact.visit.mapsBtn">
             Open Directions in Maps <span>&#8599;</span>
           </a>
+          <div class="copy-addr-wrap">
+            <button type="button" id="copy-address-btn" class="btn-copy-addr" data-i18n="contact.copyAddr">Copy Address</button>
+            <span id="copy-address-status" class="copy-addr-status" role="status" aria-live="polite" hidden data-i18n="contact.copied">Copied!</span>
+          </div>
         </div>
 
         <div class="info-card reveal reveal-delay-1">
@@ -406,9 +410,9 @@
         </div>
 
         <div class="info-card reveal reveal-delay-2">
-          <p class="info-label" data-i18n="contact.hours.label">Hours</p>
+          <div class="hours-header-row"><p class="info-label" data-i18n="contact.hours.label">Hours</p><span id="shop-status-badge" class="shop-status-badge" aria-live="polite"></span></div>
           <div class="hours-list">
-            <p data-i18n-html="contact.hours.monSat"><strong>Monday &ndash; Saturday:</strong> 9:00 AM &ndash; 8:00 PM IST</p>
+            <p data-i18n-html="contact.hours.monSat"><strong>Monday &ndash; Saturday:</strong> 11:00 AM &ndash; 8:00 PM IST</p>
             <p data-i18n-html="contact.hours.sun"><strong>Sunday:</strong> Closed / By Prior Appointment</p>
           </div>
         </div>
@@ -485,13 +489,13 @@
         <div class="footer-col-links">
           <p class="footer-heading" data-i18n="footer.exploreHeading">Explore</p>
           <ul class="footer-links">
-            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-            <li><a href="about.html" data-i18n="nav.aboutFull">About &amp; Legacy</a></li>
-            <li><a href="menu.html" data-i18n="nav.menuFull">Khakhra Menu Card</a></li>
-            <li><a href="process.html" data-i18n="nav.processFull">Process &amp; Quality</a></li>
-            <li><a href="contact.html" data-i18n="nav.contactFull">Contact &amp; Visit</a></li>
-            <li><a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a></li>
-            <li><a href="terms.html" data-i18n="nav.terms">Terms &amp; Conditions</a></li>
+            <li><a href="/" data-i18n="nav.home">Home</a></li>
+            <li><a href="/about" data-i18n="nav.aboutFull">About &amp; Legacy</a></li>
+            <li><a href="/menu" data-i18n="nav.menuFull">Khakhra Menu Card</a></li>
+            <li><a href="/process" data-i18n="nav.processFull">Process &amp; Quality</a></li>
+            <li><a href="/contact" data-i18n="nav.contactFull">Contact &amp; Visit</a></li>
+            <li><a href="/privacy" data-i18n="nav.privacy">Privacy Policy</a></li>
+            <li><a href="/terms" data-i18n="nav.terms">Terms &amp; Conditions</a></li>
           </ul>
         </div>
 
@@ -519,7 +523,7 @@
     <!-- Mobile & Tablet Bottom Icon Navigation Bar (Hidden on PC >= 1024px) -->
     <nav class="mobile-bottom-nav no-print" aria-label="Bottom Navigation" data-i18n-aria="aria.bottomNav">
       <div class="mobile-bottom-nav-inner">
-        <a href="index.html" class="bnav-item" aria-label="Home" data-i18n-aria="bnav.home">
+        <a href="/" class="bnav-item" aria-label="Home" data-i18n-aria="bnav.home">
           <svg class="bnav-svg bnav-icon-outline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M3 10.6 12 3l9 7.6V20a1.5 1.5 0 0 1-1.5 1.5h-4.75v-6a1 1 0 0 0-1-1h-3.5a1 1 0 0 0-1 1v6H4.5A1.5 1.5 0 0 1 3 20v-9.4Z"/>
           </svg>
@@ -529,7 +533,7 @@
           <span class="bnav-dot" aria-hidden="true"></span>
         </a>
 
-        <a href="menu.html" class="bnav-item" aria-label="Menu Card" data-i18n-aria="bnav.menu">
+        <a href="/menu" class="bnav-item" aria-label="Menu Card" data-i18n-aria="bnav.menu">
           <svg class="bnav-svg bnav-icon-outline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <rect x="3.25" y="3.25" width="7.25" height="7.25" rx="2.1"/>
             <rect x="13.5" y="3.25" width="7.25" height="7.25" rx="2.1"/>
@@ -545,7 +549,7 @@
           <span class="bnav-dot" aria-hidden="true"></span>
         </a>
 
-        <a href="process.html" class="bnav-item" aria-label="Process &amp; Quality" data-i18n-aria="bnav.process">
+        <a href="/process" class="bnav-item" aria-label="Process &amp; Quality" data-i18n-aria="bnav.process">
           <svg class="bnav-svg bnav-icon-outline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <rect x="3.5" y="3.5" width="17" height="17" rx="4.2"/>
             <line x1="8" y1="8.75" x2="16" y2="8.75"/>
@@ -558,7 +562,7 @@
           <span class="bnav-dot" aria-hidden="true"></span>
         </a>
 
-        <a href="contact.html" class="bnav-item active" aria-current="page" aria-label="Contact &amp; Visit" data-i18n-aria="bnav.contact">
+        <a href="/contact" class="bnav-item active" aria-current="page" aria-label="Contact &amp; Visit" data-i18n-aria="bnav.contact">
           <svg class="bnav-svg bnav-icon-outline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M21.2 4.3 3.4 10.6c-.7.25-.68 1.24.04 1.46l6.75 2.13 2.13 6.75c.22.72 1.21.74 1.46.04l6.3-17.8a.75.75 0 0 0-.88-.88Z"/>
             <line x1="10.2" y1="14.1" x2="20.7" y2="4.7"/>
@@ -569,7 +573,7 @@
           <span class="bnav-dot" aria-hidden="true"></span>
         </a>
 
-        <a href="about.html" class="bnav-item bnav-item-avatar" aria-label="About &amp; Legacy" data-i18n-aria="bnav.about">
+        <a href="/about" class="bnav-item bnav-item-avatar" aria-label="About &amp; Legacy" data-i18n-aria="bnav.about">
           <span class="bnav-avatar-ring">
             <img src="logo.png" alt="" width="28" height="28" decoding="async" data-fallback="true" class="bnav-avatar-img" />
             <span class="bnav-avatar-fallback" aria-hidden="true">MK</span>
@@ -579,7 +583,7 @@
       </div>
     </nav>
 
-  <script src="i18n.js?v=15" defer></script>
-    <script src="script.js?v=15" defer></script>
+  <script src="i18n.js?v=18" defer></script>
+    <script src="script.js?v=18" defer></script>
 </body>
 </html>

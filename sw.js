@@ -1,5 +1,5 @@
 /* Mahavir Khakhra Gruh Udyog — Service Worker (Strict Offline Fallback + Fresh CSS/JS) */
-const CACHE_VERSION = "mahavir-khakhra-v16";
+const CACHE_VERSION = "mahavir-khakhra-v18";
 const OFFLINE_CACHE_KEY = "/offline.html";
 
 // Only static assets needed by offline.html and PWA/APK icons.

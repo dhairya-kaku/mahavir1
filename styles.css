@@ -4968,3 +4968,274 @@ html[lang="gu"] .legal-steps-list {
     border: 1px solid #c9b79f;
   }
 }
+
+/* === Share Menu Button === */
+.print-btn-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-share-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.3rem;
+  border-radius: 9999px;
+  border: 1px solid var(--gold);
+  background-color: var(--white);
+  color: var(--espresso);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-share-menu:hover {
+  background-color: var(--saffron);
+  border-color: var(--saffron);
+  color: var(--white);
+}
+
+/* === WhatsApp Inquiry List Builder === */
+.wa-builder-section {
+  max-width: 72rem;
+  margin: 2.5rem auto 3.5rem;
+  padding-inline: 1.25rem;
+}
+
+.wa-builder-card {
+  border-radius: 1.5rem;
+  border: 1px solid var(--gold);
+  background-color: var(--white);
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow-editorial);
+}
+
+.wa-builder-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.wa-builder-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--saffron);
+}
+
+.wa-builder-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--espresso);
+}
+
+.wa-builder-sub {
+  margin: 0 auto;
+  max-width: 36rem;
+  font-size: 0.92rem;
+  color: var(--taupe);
+  line-height: 1.6;
+}
+
+.wa-builder-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media screen and (min-width: 768px) {
+  .wa-builder-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wa-builder-card {
+    padding: 2.5rem;
+  }
+}
+
+.wa-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid var(--sand-deep);
+  background-color: var(--parchment);
+  padding: 0.85rem 1rem;
+}
+
+.wa-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.wa-item-info strong {
+  font-size: 0.95rem;
+  color: var(--espresso);
+}
+
+.wa-item-prices {
+  font-size: 0.78rem;
+  color: var(--taupe);
+  font-weight: 600;
+}
+
+.wa-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.wa-qty-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.wa-qty-box input {
+  width: 3.1rem;
+  padding: 0.32rem 0.35rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--gold);
+  background-color: var(--white);
+  color: var(--espresso);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.wa-builder-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sand-deep);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wa-builder-total {
+  font-size: 1rem;
+  color: var(--taupe);
+}
+
+.wa-builder-total strong {
+  font-size: 1.25rem;
+  color: var(--espresso);
+  margin-left: 0.35rem;
+}
+
+.wa-builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.wa-btn-clear {
+  padding: 0.68rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid var(--gold);
+  background-color: var(--white);
+  color: var(--espresso);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wa-btn-send {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.72rem 1.4rem;
+  border-radius: 9999px;
+  background-color: #1f8a4c;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.wa-btn-send:hover {
+  background-color: #176c3a;
+}
+
+/* === Contact Copy Address & Live Status Badge === */
+.copy-addr-wrap {
+  margin-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-copy-addr {
+  padding: 0.48rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--gold);
+  background-color: var(--parchment);
+  color: var(--espresso);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-copy-addr:hover {
+  background-color: var(--espresso);
+  color: var(--parchment);
+}
+
+.copy-addr-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1f8a4c;
+}
+
+.hours-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.hours-header-row .info-label {
+  margin: 0;
+}
+
+.shop-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.shop-status-badge.is-open {
+  background-color: rgba(31, 138, 76, 0.12);
+  color: #176c3a;
+  border: 1px solid rgba(31, 138, 76, 0.35);
+}
+
+.shop-status-badge.is-closed {
+  background-color: rgba(184, 93, 25, 0.12);
+  color: #9e4b12;
+  border: 1px solid rgba(184, 93, 25, 0.3);
+}

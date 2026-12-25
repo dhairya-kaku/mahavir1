@@ -484,4 +484,113 @@
       launchWhenReady();
     }
   })();
+
+  // 12. Share Menu Button (Web Share API with clipboard fallback)
+  var shareMenuBtn = document.getElementById('share-menu-btn');
+  if (shareMenuBtn) {
+    shareMenuBtn.addEventListener('click', function () {
+      var url = window.location.origin + '/menu';
+      var title = 'Mahavir Khakhra Gruh Udyog — Menu Card';
+      var text = 'Check out all 6 homemade 99% wheat khakhra flavors & prices in Jamnagar!';
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          var span = shareMenuBtn.querySelector('span');
+          if (!span) return;
+          var orig = span.textContent;
+          span.textContent = tr('contact.copied', 'Copied!');
+          setTimeout(function () { span.textContent = orig; }, 1800);
+        }).catch(function () {});
+      }
+    });
+  }
+
+  // 13. WhatsApp Inquiry List Builder (Menu page)
+  var waBuilderList = document.getElementById('wa-builder-list');
+  var waBuilderTotal = document.getElementById('wa-builder-total');
+  var waBuilderSend = document.getElementById('wa-builder-send');
+  var waBuilderClear = document.getElementById('wa-builder-clear');
+  if (waBuilderList && waBuilderTotal && waBuilderSend) {
+    function updateWaBuilder() {
+      var isGu = window.MK_I18N && window.MK_I18N.getLang && window.MK_I18N.getLang() === 'gu';
+      var items = waBuilderList.querySelectorAll('.wa-item');
+      var total = 0;
+      var lines = [];
+      items.forEach(function (item) {
+        var flavorEn = item.getAttribute('data-flavor');
+        var flavorLabel = (window.MK_I18N && window.MK_I18N.getFlavorLabel) ? window.MK_I18N.getFlavorLabel(flavorEn) : flavorEn;
+        var p500 = parseInt(item.getAttribute('data-price500'), 10) || 0;
+        var p1000 = parseInt(item.getAttribute('data-price1000'), 10) || 0;
+        var q500 = Math.max(0, parseInt(item.querySelector('input[data-size="500g"]').value, 10) || 0);
+        var q1000 = Math.max(0, parseInt(item.querySelector('input[data-size="1kg"]').value, 10) || 0);
+        if (q500 > 0) {
+          total += q500 * p500;
+          lines.push('• ' + flavorLabel + ' (500g) x ' + q500 + ' = ₹' + (q500 * p500));
+        }
+        if (q1000 > 0) {
+          total += q1000 * p1000;
+          lines.push('• ' + flavorLabel + ' (1kg) x ' + q1000 + ' = ₹' + (q1000 * p1000));
+        }
+      });
+      var strongEl = waBuilderTotal.querySelector('strong');
+      if (strongEl) strongEl.textContent = '₹' + total;
+      var msg;
+      if (lines.length === 0) {
+        msg = isGu
+          ? 'નમસ્તે મહાવીર ખાખરા ગૃહ ઉદ્યોગ, મને તાજા ખાખરા પેક વિશે પૂછપરછ કરવી છે.'
+          : 'Hello Mahavir Khakhra Gruh Udyog, I would like to inquire about fresh khakhra packs.';
+      } else {
+        msg = isGu
+          ? 'નમસ્તે મહાવીર ખાખરા ગૃહ ઉદ્યોગ, મારી પૂછપરછ યાદી:\n' + lines.join('\n') + '\nઅંદાજિત કુલ: ₹' + total
+          : 'Hello Mahavir Khakhra Gruh Udyog, here is my khakhra inquiry list:\n' + lines.join('\n') + '\nEstimated Total: ₹' + total;
+      }
+      waBuilderSend.href = 'https://wa.me/919428125019?text=' + encodeURIComponent(msg);
+    }
+    waBuilderList.addEventListener('input', updateWaBuilder);
+    if (waBuilderClear) {
+      waBuilderClear.addEventListener('click', function () {
+        waBuilderList.querySelectorAll('input[type="number"]').forEach(function (inp) { inp.value = '0'; });
+        updateWaBuilder();
+      });
+    }
+    document.addEventListener('mk:langchange', updateWaBuilder);
+    updateWaBuilder();
+  }
+
+  // 14. Copy Address Button (Contact page)
+  var copyAddrBtn = document.getElementById('copy-address-btn');
+  var copyAddrStatus = document.getElementById('copy-address-status');
+  if (copyAddrBtn) {
+    copyAddrBtn.addEventListener('click', function () {
+      var addr = 'Mahavir Khakhra Gruh Udyog, 1st Floor, Bhuva Ni Deli, Near Ratan Bai Masjid, Behind the Kamal Jeweller Showroom, Jamnagar, Gujarat 361001';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () {
+          if (copyAddrStatus) {
+            copyAddrStatus.hidden = false;
+            setTimeout(function () { copyAddrStatus.hidden = true; }, 2200);
+          }
+        }).catch(function () {});
+      }
+    });
+  }
+
+  // 15. Live Open / Closed Status Badge (IST: Mon-Sat 11:00 AM - 8:00 PM)
+  var statusBadge = document.getElementById('shop-status-badge');
+  if (statusBadge) {
+    function updateShopStatus() {
+      var now = new Date();
+      var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      var ist = new Date(utcMs + 5.5 * 3600000);
+      var day = ist.getDay(); // 0=Sun, 1=Mon..6=Sat
+      var hour = ist.getHours();
+      var isOpen = day >= 1 && day <= 6 && hour >= 11 && hour < 20;
+      statusBadge.className = 'shop-status-badge ' + (isOpen ? 'is-open' : 'is-closed');
+      statusBadge.textContent = isOpen
+        ? tr('status.open', 'Open Now')
+        : tr('status.closed', 'Closed Now');
+    }
+    document.addEventListener('mk:langchange', updateShopStatus);
+    updateShopStatus();
+  }
 })();
