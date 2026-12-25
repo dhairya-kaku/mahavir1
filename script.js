@@ -542,8 +542,8 @@
           : 'Hello Mahavir Khakhra Gruh Udyog, I would like to inquire about fresh khakhra packs.';
       } else {
         msg = isGu
-          ? 'નમસ્તે મહાવીર ખાખરા ગૃહ ઉદ્યોગ, મારી પૂછપરછ યાદી:\n' + lines.join('\n') + '\nઅંદાજિત કુલ: ₹' + total
-          : 'Hello Mahavir Khakhra Gruh Udyog, here is my khakhra inquiry list:\n' + lines.join('\n') + '\nEstimated Total: ₹' + total;
+          ? 'નમસ્તે મહાવીર ખાખરા ગૃહ ઉદ્યોગ, મારી પૂછપરછ યાદી:\n' + lines.join('\n') + '\nઅંદાજિત કુલ: ₹' + total + '\n(જામનગર ડિલિવરી: +₹20 | અન્ય શહેર: ટ્રાન્સપોર્ટ મુજબ)'
+          : 'Hello Mahavir Khakhra Gruh Udyog, here is my khakhra inquiry list:\n' + lines.join('\n') + '\nEstimated Total: ₹' + total + '\n(Delivery: +₹20 in Jamnagar | Other cities: depends on transport)';
       }
       waBuilderSend.href = 'https://wa.me/919428125019?text=' + encodeURIComponent(msg);
     }
